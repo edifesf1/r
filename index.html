@@ -42,6 +42,8 @@ body.bloqueado>header,body.bloqueado>main{visibility:hidden}
 #campoLogin{width:100%;padding:14px;margin:12px 0;border-radius:8px;border:1px solid #555;background:#101010;color:#00e676;font-size:14px;text-align:center;font-weight:bold;cursor:text}
 #entrarLogin{width:100%;padding:14px;border:0;border-radius:8px;background:#c00;color:#fff;font-size:17px;font-weight:bold;cursor:pointer}
 #entrarLogin:disabled{opacity:.55}
+#copiarMac{width:100%;padding:11px;margin:0 0 8px;border:1px solid #777;border-radius:8px;background:#303030;color:#fff;font-size:14px;font-weight:bold;cursor:pointer}
+#copiarMac:active{background:#444}
 #erroLogin{min-height:22px;color:#ff7777;font-size:14px}
 @media(max-width:600px){
 header{gap:5px;padding:7px 6px;min-height:52px}
@@ -73,7 +75,8 @@ body.tarja-recolhida>header>#botaoTarja:hover,body.tarja-recolhida>header>#botao
 <h1>Youtube IPTV</h1>
 <p>Identificação deste dispositivo:</p>
 <input id="campoLogin" type="text" readonly autocomplete="off" aria-label="MAC virtual do dispositivo">
-<p>O dispositivo foi identificado automaticamente. Aguarde a autorização do administrador.</p>
+<button id="copiarMac" type="button">COPIAR MAC</button>
+<p>O dispositivo foi identificado automaticamente. Envie este MAC ao administrador e aguarde a autorização.</p>
 <button id="entrarLogin" type="button" disabled>AGUARDANDO AUTORIZAÇÃO</button>
 <div id="erroLogin" role="alert">Preparando identificação...</div>
 </form>
@@ -106,6 +109,7 @@ const telaLogin=document.getElementById("telaLogin");
 const campoLogin=document.getElementById("campoLogin");
 const erroLogin=document.getElementById("erroLogin");
 const botaoEntrar=document.getElementById("entrarLogin");
+const botaoCopiarMac=document.getElementById("copiarMac");
 const status=document.getElementById("status");
 const lista=document.getElementById("lista");
 const menuA1=document.getElementById("menuA1");
@@ -124,6 +128,27 @@ D4:document.getElementById("grupoD4")
 const botaoCanalAnterior=document.getElementById("canalAnterior");
 const botaoProximoCanal=document.getElementById("proximoCanal");
 const botaoTarja=document.getElementById("botaoTarja");
+
+async function copiarMacVirtual(){
+const mac=campoLogin.value;
+if(!mac)return;
+try{
+if(navigator.clipboard&&window.isSecureContext){
+await navigator.clipboard.writeText(mac);
+}else{
+campoLogin.focus();campoLogin.select();
+const copiado=document.execCommand("copy");
+if(!copiado)throw new Error("Cópia não disponível");
+}
+const textoOriginal=botaoCopiarMac.textContent;
+botaoCopiarMac.textContent="MAC COPIADO!";
+setTimeout(()=>{botaoCopiarMac.textContent=textoOriginal;},1800);
+}catch(e){
+campoLogin.focus();campoLogin.select();
+ erroLogin.textContent="Selecione o MAC e copie manualmente.";
+}
+}
+botaoCopiarMac.addEventListener("click",copiarMacVirtual);
 
 function alternarTarja(){
 const recolhida=document.body.classList.toggle("tarja-recolhida");
@@ -241,10 +266,13 @@ try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)d
 
 function obterDeviceId(){
 let id=localStorage.getItem(DEVICE_KEY);
-if(!/^dev_[a-f0-9]{36}$/i.test(id||"")){
-id="dev_"+Array.from(crypto.getRandomValues(new Uint8Array(18))).map(n=>n.toString(16).padStart(2,"0")).join("");
-localStorage.setItem(DEVICE_KEY,id);
+if(!/^DEV_[A-F0-9]{36}$/i.test(id||"")){
+id="DEV_"+Array.from(crypto.getRandomValues(new Uint8Array(18))).map(n=>n.toString(16).padStart(2,"0")).join("").toUpperCase();
+}else{
+// Padroniza MACs antigos em maiúsculas sem gerar uma nova identificação.
+id=id.toUpperCase();
 }
+localStorage.setItem(DEVICE_KEY,id);
 return id;
 }
 
@@ -257,7 +285,9 @@ const timeout=setTimeout(()=>{limpar();reject(new Error("O servidor de sessões 
 function limpar(){clearTimeout(timeout);delete window[callback];script.remove();}
 window[callback]=(data)=>{limpar();resolve(data);};
 script.onerror=()=>{limpar();reject(new Error("Não foi possível acessar o Apps Script."));};
-const params=new URLSearchParams({action,login,device:obterDeviceId(),...extras,callback,_:String(Date.now())});
+const mac=obterDeviceId();
+// O MAC virtual é a única identidade: login e device sempre recebem o mesmo valor.
+const params=new URLSearchParams({action,login:mac,device:mac,...extras,callback,_:String(Date.now())});
 script.src=URL_SESSOES+"?"+params.toString();
 document.head.appendChild(script);
 });
