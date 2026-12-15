@@ -265,15 +265,25 @@ try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)d
 }
 
 function obterDeviceId(){
-let id=localStorage.getItem(DEVICE_KEY);
-if(!/^DEV_[A-F0-9]{36}$/i.test(id||"")){
-id="DEV_"+Array.from(crypto.getRandomValues(new Uint8Array(18))).map(n=>n.toString(16).padStart(2,"0")).join("").toUpperCase();
+// O MAC é criado uma única vez e fica salvo neste navegador/aparelho.
+// Nas próximas aberturas, o valor salvo é reutilizado sem alterações.
+let mac=localStorage.getItem(DEVICE_KEY);
+const formatoMac=/^(?:[0-9A-F]{2}:){5}[0-9A-F]{2}$/i;
+
+if(formatoMac.test(mac||"")){
+  mac=mac.toUpperCase();
 }else{
-// Padroniza MACs antigos em maiúsculas sem gerar uma nova identificação.
-id=id.toUpperCase();
+  // Gera 6 bytes aleatórios. O primeiro byte é marcado como endereço
+  // local e unicast, seguindo o padrão de MAC virtual.
+  const bytes=crypto.getRandomValues(new Uint8Array(6));
+  bytes[0]=(bytes[0]&0xFC)|0x02;
+  mac=Array.from(bytes)
+    .map(byte=>byte.toString(16).padStart(2,"0"))
+    .join(":")
+    .toUpperCase();
+  localStorage.setItem(DEVICE_KEY,mac);
 }
-localStorage.setItem(DEVICE_KEY,id);
-return id;
+return mac;
 }
 
 function chamarControleSessao(action,login,extras={}){
