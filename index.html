@@ -824,45 +824,165 @@ return;
 }
 
 // Player incorporado do YouTube.
-const container=document.createElement("div");container.id="youtube-player-container-"+geracao;
-container.style.cssText="width:100%;height:100%;background:#000;";area.appendChild(container);
-status.textContent="Carregando player do YouTube…";
-carregarYouTubeAPI().then(()=>{
-if(geracao!==geracaoPlayer||!area.contains(container))return;
-ytPlayerApi=new YT.Player(container.id,{
-width:"100%",height:"100%",videoId:item.id,
-playerVars:{autoplay:1,playsinline:1,rel:0,enablejsapi:1,origin:location.origin,cc_load_policy:0,cc_lang_pref:""},
-events:{
-onReady:event=>{
-status.textContent="Player do YouTube carregado.";
-try{event.target.unloadModule("captions");}catch(e){}
-setTimeout(()=>{try{event.target.unloadModule("captions");}catch(e){}},500);
-setTimeout(()=>{try{event.target.unloadModule("captions");}catch(e){}},1500);
-event.target.playVideo();
-},
-onStateChange:event=>{
-if(event.data===YT.PlayerState.PLAYING){
-status.textContent="Reproduzindo: "+item.titulo;
-try{event.target.unloadModule("captions");}catch(e){}
-setTimeout(()=>{try{event.target.unloadModule("captions");}catch(e){}},300);
-}
-if(event.data===YT.PlayerState.ENDED)avancarParaProximoGravado(item,geracao);
-},
-onError:event=>{
-const mensagens={2:"Parâmetro ou ID de vídeo inválido",5:"Erro no player HTML5 do YouTube",100:"Vídeo removido, privado ou não encontrado",101:"Vídeo não permite reprodução incorporada",150:"Vídeo não permite reprodução incorporada",153:"Erro de identificação do player ou Referer"};
-status.textContent="Falha no canal: "+item.titulo+". Código "+event.data;
-registrarFalha(item,"YouTube",mensagens[event.data]||"Erro informado pelo player do YouTube",event.data);
-}
-}
+
+// ==========================================
+// PLAYER INCORPORADO DO YOUTUBE
+// ==========================================
+
+const container = document.createElement("div");
+container.id = "youtube-player-container-" + geracao;
+container.style.cssText = "width:100%;height:100%;background:#000;";
+
+area.appendChild(container);
+
+status.textContent = "Carregando player do YouTube...";
+
+console.log("Preparando YouTube:", {
+  titulo: item.titulo,
+  videoId: item.id,
+  geracao: geracao
 });
-player=ytPlayerApi;
-}).catch(erro=>{
-if(geracao!==geracaoPlayer)return;
-status.textContent="Não foi possível carregar o player do YouTube.";
-registrarFalha(item,"YouTube",erro.message||"Falha ao carregar a API do YouTube","API");
-});
+
+if (!item.id) {
+  status.textContent = "Erro: ID do vídeo não encontrado.";
+  return;
 }
 
+carregarYouTubeAPI().then(() => {
+
+  if (geracao !== geracaoPlayer || !area.contains(container)) {
+    return;
+  }
+
+  console.log("API do YouTube carregada. Criando player...");
+
+  const novoPlayer = new YT.Player(container.id, {
+    width: "100%",
+    height: "100%",
+
+    videoId: item.id,
+
+    playerVars: {
+      autoplay: 1,
+      playsinline: 1,
+      rel: 0,
+      enablejsapi: 1,
+      origin: location.origin
+    },
+
+    events: {
+
+      onReady: event => {
+
+        if (geracao !== geracaoPlayer) return;
+
+        ytPlayerApi = event.target;
+        player = event.target;
+
+        const iframe = area.querySelector("iframe");
+
+        if (iframe) {
+          iframe.setAttribute(
+            "referrerpolicy",
+            "strict-origin-when-cross-origin"
+          );
+
+          iframe.setAttribute(
+            "allow",
+            "autoplay; encrypted-media; picture-in-picture; fullscreen"
+          );
+
+          iframe.setAttribute("allowfullscreen", "");
+        }
+
+        console.log("Player YouTube pronto:", item.id);
+
+        status.textContent =
+          "Player carregado. Iniciando " + item.titulo + "...";
+
+        event.target.playVideo();
+      },
+
+      onStateChange: event => {
+
+        if (geracao !== geracaoPlayer) return;
+
+        if (event.data === YT.PlayerState.PLAYING) {
+
+          status.textContent = "Reproduzindo: " + item.titulo;
+
+          console.log("YouTube reproduzindo:", item.id);
+        }
+
+        if (event.data === YT.PlayerState.BUFFERING) {
+          status.textContent = "Carregando transmissão...";
+        }
+
+        if (event.data === YT.PlayerState.PAUSED) {
+          status.textContent = "Transmissão pausada.";
+        }
+
+        if (event.data === YT.PlayerState.ENDED) {
+          status.textContent = "Transmissão encerrada.";
+          avancarParaProximoGravado(item, geracao);
+        }
+      },
+
+      onError: event => {
+
+        if (geracao !== geracaoPlayer) return;
+
+        const mensagens = {
+          2: "ID ou parâmetro inválido.",
+          5: "Erro no player HTML5.",
+          100: "Vídeo removido, privado ou não encontrado.",
+          101: "O vídeo não permite reprodução incorporada.",
+          150: "O vídeo não permite reprodução incorporada.",
+          153: "Falha na identificação do player ou Referer."
+        };
+
+        const mensagem =
+          mensagens[event.data] || "Erro desconhecido do YouTube.";
+
+        status.textContent =
+          "Erro YouTube " + event.data + ": " + mensagem;
+
+        console.error("ERRO YOUTUBE:", {
+          codigo: event.data,
+          mensagem: mensagem,
+          videoId: item.id,
+          titulo: item.titulo,
+          origem: location.origin
+        });
+
+        registrarFalha(
+          item,
+          "YouTube",
+          mensagem,
+          event.data
+        );
+      }
+    }
+  });
+
+  ytPlayerApi = novoPlayer;
+  player = novoPlayer;
+
+}).catch(erro => {
+
+  if (geracao !== geracaoPlayer) return;
+
+  status.textContent =
+    "Não foi possível carregar a API do YouTube.";
+
+  console.error("Erro ao carregar API:", erro);
+
+});
+
+//termina aqui
+
+
+ 
 async function carregarLista(login){
 try{
 loginAtual=login;
