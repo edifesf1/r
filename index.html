@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -9,34 +8,17 @@
 *{box-sizing:border-box}
 html,body{width:100%;height:100%;min-height:100%;margin:0;overflow:hidden;background:#000;color:#fff;font-family:Arial,sans-serif}
 body{display:flex;flex-direction:column}
-header{
-  position:relative;z-index:100;flex:0 0 auto;width:100%;
-  display:flex;align-items:center;gap:8px;padding:8px 12px;
-  min-height:58px;background:#c00;
-}
+header{position:relative;z-index:100;flex:0 0 auto;width:100%;display:flex;align-items:center;gap:8px;padding:8px 12px;min-height:58px;background:#c00}
 #cascadeBar{display:flex;align-items:center;gap:7px;flex:1 1 auto;min-width:0;overflow-x:auto;background:transparent}
 .cascade-group{display:flex;flex:1 1 0;min-width:0}
 .cascade-group label{display:none}
-.cascade-group select{
-  width:100%;min-width:0;max-width:240px;padding:9px 22px 9px 8px;
-  border:1px solid rgba(255,255,255,.5);border-radius:5px;
-  background:#a90000;color:#fff;font-size:14px;outline:none
-}
+.cascade-group select{width:100%;min-width:0;max-width:240px;padding:9px 22px 9px 8px;border:1px solid rgba(255,255,255,.5);border-radius:5px;background:#a90000;color:#fff;font-size:14px;outline:none}
 .cascade-group select:focus{border-color:#fff}
 .cascade-group[hidden]{display:none}
 #navegacaoCanais{display:flex;align-items:center;justify-content:center;gap:5px;flex:0 0 auto}
-#navegacaoCanais button{
-  display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;
-  padding:0;border:1px solid rgba(255,255,255,.65);border-radius:6px;
-  background:#990000;color:#fff;font-size:22px;font-weight:bold;cursor:pointer
-}
+#navegacaoCanais button{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border:1px solid rgba(255,255,255,.65);border-radius:6px;background:#990000;color:#fff;font-size:22px;font-weight:bold;cursor:pointer}
 #navegacaoCanais button:disabled{opacity:.45;cursor:not-allowed}
-#botaoTarja{
-  display:inline-flex;align-items:center;justify-content:center;
-  flex:0 0 auto;width:30px;height:30px;padding:0;
-  border:1px solid rgba(255,255,255,.7);border-radius:5px;
-  background:#790000;color:#fff;font-size:18px;font-weight:bold;line-height:1;cursor:pointer
-}
+#botaoTarja{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:30px;height:30px;padding:0;border:1px solid rgba(255,255,255,.7);border-radius:5px;background:#790000;color:#fff;font-size:18px;font-weight:bold;line-height:1;cursor:pointer}
 #temaAtual{display:none}
 main{position:relative;flex:1 1 auto;min-width:0;min-height:0;width:100%;overflow:hidden;background:#000}
 #player{position:absolute;inset:0;width:100%;height:100%;background:#000;overflow:hidden}
@@ -57,1735 +39,863 @@ body.bloqueado>header,body.bloqueado>main{visibility:hidden}
 #caixaLogin{width:min(420px,100%);padding:30px;border-radius:16px;background:#1b1b1b;border:1px solid #454545;box-shadow:0 18px 60px rgba(0,0,0,.55);text-align:center}
 #caixaLogin h1{margin:0 0 8px;font-size:26px}
 #caixaLogin p{color:#bbb;line-height:1.5}
-#campoLogin{width:100%;padding:14px;margin:12px 0;border-radius:8px;border:1px solid #555;background:#101010;color:#fff;font-size:18px;text-align:center;text-transform:uppercase}
+#campoLogin{width:100%;padding:14px;margin:12px 0;border-radius:8px;border:1px solid #555;background:#101010;color:#00e676;font-size:14px;text-align:center;font-weight:bold;cursor:text}
 #entrarLogin{width:100%;padding:14px;border:0;border-radius:8px;background:#c00;color:#fff;font-size:17px;font-weight:bold;cursor:pointer}
 #entrarLogin:disabled{opacity:.55}
 #erroLogin{min-height:22px;color:#ff7777;font-size:14px}
 @media(max-width:600px){
-  header{gap:5px;padding:7px 6px;min-height:52px}
-  #cascadeBar{gap:4px}
-  .cascade-group select{max-width:none;font-size:11px;padding:8px 15px 8px 4px}
-  #navegacaoCanais{gap:3px}
-  #navegacaoCanais button{width:30px;height:32px;font-size:18px}
-  #botaoTarja{width:27px;height:27px;font-size:16px}
+header{gap:5px;padding:7px 6px;min-height:52px}
+#cascadeBar{gap:4px}
+.cascade-group select{max-width:none;font-size:11px;padding:8px 15px 8px 4px}
+#navegacaoCanais{gap:3px}
+#navegacaoCanais button{width:30px;height:32px;font-size:18px}
+#botaoTarja{width:27px;height:27px;font-size:16px}
 }
 @media(max-width:360px){
-  header{gap:3px;padding:5px 4px}
-  .cascade-group select{font-size:10px;padding-left:3px}
-  #navegacaoCanais button{width:27px}
-  #botaoTarja{width:25px;height:25px;font-size:15px}
+header{gap:3px;padding:5px 4px}
+.cascade-group select{font-size:10px;padding-left:3px}
+#navegacaoCanais button{width:27px}
+#botaoTarja{width:25px;height:25px;font-size:15px}
 }
-
-/* Ao recolher a tarja, o vídeo ocupa toda a tela e o botão continua acessível. */
-body.tarja-recolhida>header{
-  position:fixed;top:0;left:0;right:0;height:0;min-height:0;padding:0;
-  background:transparent;pointer-events:none;z-index:200
-}
-body.tarja-recolhida>header>#cascadeBar,
-body.tarja-recolhida>header>#navegacaoCanais{display:none}
-body.tarja-recolhida>header>#botaoTarja{
-  position:fixed;top:8px;right:8px;pointer-events:auto;
-  width:30px;height:30px;background:rgba(120,0,0,.78);
-  border-color:rgba(255,255,255,.55);opacity:.78
-}
-body.tarja-recolhida>main{
-  position:fixed;inset:0;width:100%;height:100%;min-height:0;
-  flex:none
-}
+body.tarja-recolhida>header{position:fixed;top:0;left:0;right:0;height:0;min-height:0;padding:0;background:transparent;pointer-events:none;z-index:200}
+body.tarja-recolhida>header>#cascadeBar,body.tarja-recolhida>header>#navegacaoCanais{display:none}
+body.tarja-recolhida>header>#botaoTarja{position:fixed;top:8px;right:8px;pointer-events:auto;width:30px;height:30px;background:rgba(120,0,0,.78);border-color:rgba(255,255,255,.55);opacity:.78}
+body.tarja-recolhida>main{position:fixed;inset:0;width:100%;height:100%;min-height:0;flex:none}
 body.tarja-recolhida #player{position:absolute;inset:0;width:100%;height:100%}
-body.tarja-recolhida>header>#botaoTarja:hover,
-body.tarja-recolhida>header>#botaoTarja:focus{opacity:1}
+body.tarja-recolhida>header>#botaoTarja:hover,body.tarja-recolhida>header>#botaoTarja:focus{opacity:1}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.6.15"></script>
 </head>
 <body class="bloqueado">
-<section id="telaLogin" aria-label="Tela de login">
-  <form id="caixaLogin">
-    <h1>Youtube IPTV</h1>
-    <p>Digite seu login de acesso para continuar.<br>Não é necessária senha.</p>
-    <input id="campoLogin" name="login" autocomplete="off" autocapitalize="characters"
-      placeholder="Ex.: A7B29X" maxlength="6" minlength="6"
-      pattern="[A-Za-z0-9]{6}" required>
-    <button id="entrarLogin" type="submit">ENTRAR</button>
-    <div id="erroLogin" role="alert"></div>
-  </form>
+
+<section id="telaLogin" aria-label="Autorização do dispositivo">
+<form id="caixaLogin">
+<h1>Youtube IPTV</h1>
+<p>Identificação deste dispositivo:</p>
+<input id="campoLogin" type="text" readonly autocomplete="off" aria-label="MAC virtual do dispositivo">
+<p>O dispositivo foi identificado automaticamente. Aguarde a autorização do administrador.</p>
+<button id="entrarLogin" type="button" disabled>AGUARDANDO AUTORIZAÇÃO</button>
+<div id="erroLogin" role="alert">Preparando identificação...</div>
+</form>
 </section>
 
 <header aria-label="Controles do player">
-  <nav id="cascadeBar" aria-label="Filtros">
-    <div class="cascade-group" id="grupoA1"><label for="menuA1">Tema</label><select id="menuA1" title="Tema" aria-label="Tema"><option value=""></option></select></div>
-    <div class="cascade-group" id="grupoB2" hidden>
-      <label for="menuB2">Categoria ou pesquisa</label>
-      <select id="menuB2" title="Categoria" aria-label="Categoria">
-        <option value=""></option>
-      </select>
-      <input id="campoPesquisa" type="search"
-        placeholder="Pesquisar conteúdo..."
-        aria-label="Pesquisar canais, filmes, séries e músicas"
-        style="display:none;width:100%;min-width:100px;padding:9px 8px;border-radius:5px;border:1px solid white;background:#a90000;color:white;font-size:14px">
-    </div>
-
-    <div class="cascade-group" id="grupoC3" hidden>
-      <label for="menuC3">Resultados</label>
-      <select id="menuC3" title="Resultados" aria-label="Resultados">
-        <option value=""></option>
-      </select>
-    </div>
-    <div class="cascade-group" id="grupoD4" hidden><label for="menuD4">Episódio</label><select id="menuD4" title="Episódio" aria-label="Episódio"><option value=""></option></select></div>
-  </nav>
-  <div id="navegacaoCanais" aria-label="Navegação entre canais">
-    <button id="canalAnterior" type="button" title="Canal anterior" aria-label="Canal anterior">◀</button>
-    <button id="proximoCanal" type="button" title="Próximo canal" aria-label="Próximo canal">▶</button>
-  </div>
-  <button id="botaoTarja" type="button" title="Recolher tarja" aria-label="Recolher tarja" aria-pressed="false">▁</button>
+<nav id="cascadeBar" aria-label="Filtros">
+<div class="cascade-group" id="grupoA1"><label for="menuA1">Tema</label><select id="menuA1" title="Tema" aria-label="Tema"><option value=""></option></select></div>
+<div class="cascade-group" id="grupoB2" hidden>
+<label for="menuB2">Categoria ou pesquisa</label>
+<select id="menuB2" title="Categoria" aria-label="Categoria"><option value=""></option></select>
+<input id="campoPesquisa" type="search" placeholder="Pesquisar conteúdo..." aria-label="Pesquisar canais, filmes, séries e músicas" style="display:none;width:100%;min-width:100px;padding:9px 8px;border-radius:5px;border:1px solid white;background:#a90000;color:white;font-size:14px">
+</div>
+<div class="cascade-group" id="grupoC3" hidden><label for="menuC3">Resultados</label><select id="menuC3" title="Resultados" aria-label="Resultados"><option value=""></option></select></div>
+<div class="cascade-group" id="grupoD4" hidden><label for="menuD4">Episódio</label><select id="menuD4" title="Episódio" aria-label="Episódio"><option value=""></option></select></div>
+</nav>
+<div id="navegacaoCanais" aria-label="Navegação entre canais">
+<button id="canalAnterior" type="button" title="Canal anterior" aria-label="Canal anterior">◀</button>
+<button id="proximoCanal" type="button" title="Próximo canal" aria-label="Próximo canal">▶</button>
+</div>
+<button id="botaoTarja" type="button" title="Recolher tarja" aria-label="Recolher tarja" aria-pressed="false">▁</button>
 </header>
 
-<main>
-  <div id="player"></div>
-  <div id="status">Carregando lista de vídeos...</div>
-  <div id="lista"></div>
-</main>
+<main><div id="player"></div><div id="status">Carregando lista de vídeos...</div><div id="lista"></div></main>
 
 <script>
-const tarja = document.querySelector("header");
-const navegacaoCanais = document.getElementById("navegacaoCanais");
-const telaLogin = document.getElementById("telaLogin");
-const campoLogin = document.getElementById("campoLogin");
-const erroLogin = document.getElementById("erroLogin");
-const botaoEntrar = document.getElementById("entrarLogin");
-const status = document.getElementById("status");
-const lista = document.getElementById("lista");
-const menuA1 = document.getElementById("menuA1");
-const menuB2 = document.getElementById("menuB2");
-const menuC3 = document.getElementById("menuC3");
-const menuD4 = document.getElementById("menuD4");
+const tarja=document.querySelector("header");
+const navegacaoCanais=document.getElementById("navegacaoCanais");
+const telaLogin=document.getElementById("telaLogin");
+const campoLogin=document.getElementById("campoLogin");
+const erroLogin=document.getElementById("erroLogin");
+const botaoEntrar=document.getElementById("entrarLogin");
+const status=document.getElementById("status");
+const lista=document.getElementById("lista");
+const menuA1=document.getElementById("menuA1");
+const menuB2=document.getElementById("menuB2");
+const menuC3=document.getElementById("menuC3");
+const menuD4=document.getElementById("menuD4");
+const campoPesquisa=document.getElementById("campoPesquisa");
+let modoPesquisa=false;
 
-const campoPesquisa = document.getElementById("campoPesquisa");
-let modoPesquisa = false;
-
-const grupos = {
-  A1:document.getElementById("grupoA1"),
-  B2:document.getElementById("grupoB2"),
-  C3:document.getElementById("grupoC3"),
-  D4:document.getElementById("grupoD4")
+const grupos={
+A1:document.getElementById("grupoA1"),
+B2:document.getElementById("grupoB2"),
+C3:document.getElementById("grupoC3"),
+D4:document.getElementById("grupoD4")
 };
-const botaoCanalAnterior = document.getElementById("canalAnterior");
-const botaoProximoCanal = document.getElementById("proximoCanal");
-const botaoTarja = document.getElementById("botaoTarja");
+const botaoCanalAnterior=document.getElementById("canalAnterior");
+const botaoProximoCanal=document.getElementById("proximoCanal");
+const botaoTarja=document.getElementById("botaoTarja");
 
 function alternarTarja(){
-  const recolhida = document.body.classList.toggle("tarja-recolhida");
-  botaoTarja.textContent = recolhida ? "☰" : "▁";
-  botaoTarja.title = recolhida ? "Mostrar tarja" : "Recolher tarja";
-  botaoTarja.setAttribute("aria-label", botaoTarja.title);
-  botaoTarja.setAttribute("aria-pressed", String(recolhida));
+const recolhida=document.body.classList.toggle("tarja-recolhida");
+botaoTarja.textContent=recolhida?"☰":"▁";
+botaoTarja.title=recolhida?"Mostrar tarja":"Recolher tarja";
+botaoTarja.setAttribute("aria-label",botaoTarja.title);
+botaoTarja.setAttribute("aria-pressed",String(recolhida));
 }
-botaoTarja.addEventListener("click", alternarTarja);
-//inicio
+botaoTarja.addEventListener("click",alternarTarja);
+
 // Navegação entre a tarja vermelha e os players RDCanais/RedeCanais.
-document.addEventListener("keydown", function(e){
+document.addEventListener("keydown",function(e){
+const iframe=document.querySelector("#player iframe");
+if(!iframe)return;
+let dominio="";
+try{dominio=new URL(iframe.src).hostname.toLowerCase();}catch(err){return;}
+const playerEspecial=dominio==="rdcanais.org"||dominio.endsWith(".rdcanais.org")||dominio==="redecanais.by"||dominio.endsWith(".redecanais.by");
+if(!playerEspecial)return;
+if(e.key==="ArrowDown"&&(tarja.contains(document.activeElement)||document.activeElement===document.body)){
+e.preventDefault();
+e.stopPropagation();
+e.stopImmediatePropagation();
+iframe.setAttribute("tabindex","0");
+const iframeAlvo=iframe;
+const inicioFoco=Date.now();
+let repetirFoco=null;
+function forcarFoco(){
+if(!iframeAlvo.isConnected||document.querySelector("#player iframe")!==iframeAlvo||Date.now()-inicioFoco>3000){
+if(repetirFoco!==null)clearInterval(repetirFoco);
+return;
+}
+try{iframeAlvo.focus({preventScroll:true});}catch(err){try{iframeAlvo.focus();}catch(e2){}}
+}
+forcarFoco();
+repetirFoco=setInterval(forcarFoco,1000);
+}
+},true);
 
-  const iframe = document.querySelector("#player iframe");
-  if(!iframe) return;
+// URL do servidor responsável pelo controle de sessões.
+const URL_SESSOES="https://script.google.com/macros/s/AKfycbyjEMCft9Z-84Owpfukv4ROvVv3w2Ax4QsyPvULPuk424Ej8Liz8AU5xmQnoLSDMl2b/exec";
+const DEVICE_KEY="edifesfDeviceId";
+let heartbeatTimer=null;
+let todosVideos=[];
+let videos=[];
+let loginAtual="";
+let carregamentoAba=0;
+let player=null;
+let hlsInstance=null;
+let ytPlayerApi=null;
+let geracaoPlayer=0;
+let ytApiPromise=null;
+let temporizadorPlayerExterno=null;
+let selecionado=0;
+const falhasRecentes=new Map();
 
-  let dominio = "";
-
-  try {
-    dominio = new URL(iframe.src).hostname.toLowerCase();
-  } catch(err) {
-    return;
-  }
-
-  const playerEspecial =
-    dominio === "rdcanais.org" ||
-    dominio.endsWith(".rdcanais.org") ||
-    dominio === "redecanais.by" ||
-    dominio.endsWith(".redecanais.by");
-
-  if(!playerEspecial) return;
-
-  // Seta para baixo: força a entrada do foco no iframe do player.
-  // Repete a tentativa por um curto período para TVs/Fire Stick,
-  // nos quais o foco pode escapar durante a transição.
-  if(
-    e.key === "ArrowDown" &&
-    (tarja.contains(document.activeElement) || document.activeElement === document.body)
-  ){
-    e.preventDefault();
-    e.stopPropagation();
-    e.stopImmediatePropagation();
-
-    iframe.setAttribute("tabindex", "0");
-
-    const iframeAlvo = iframe;
-    const inicioFoco = Date.now();
-
-    function forcarFoco(){
-      if(
-        !iframeAlvo.isConnected ||
-        document.querySelector("#player iframe") !== iframeAlvo ||
-        Date.now() - inicioFoco > 3000
-      ){
-        clearInterval(repetirFoco);
-        return;
-      }
-
-      try{
-        iframeAlvo.focus({preventScroll:true});
-      }catch(err){
-        try{ iframeAlvo.focus(); }catch(e2){}
-      }
-    }
-
-    forcarFoco();
-    const repetirFoco = setInterval(forcarFoco, 1000);
-  }
-
-}, true);
-  //fim
-// URL do servidor responsável exclusivamente pelo controle de sessões.
-const URL_SESSOES = "https://script.google.com/macros/s/AKfycbyjEMCft9Z-84Owpfukv4ROvVv3w2Ax4QsyPvULPuk424Ej8Liz8AU5xmQnoLSDMl2b/exec";
-const DEVICE_KEY = "edifesfDeviceId";
-let heartbeatTimer = null;
-let todosVideos = [];
-let videos = [];
-let loginAtual = "";
-let carregamentoAba = 0;
-let player = null;
-let hlsInstance = null;
-let ytPlayerApi = null;
-let geracaoPlayer = 0;
-let ytApiPromise = null;
-  let temporizadorPlayerExterno = null;
-  //inicio que adicionei 1
-const YOUTUBE_API_KEY = "AIzaSyB_ts7jN-KEIAJnfDjc3yi_J2DcPbRceW0";
-
+/*
+ * Extrai o identificador @handle de endereços no formato:
+ * https://www.youtube.com/@canal/live
+ */
 function extrairHandleCanal(valor){
-  try{
-    const url = new URL(valor);
-    if(!["youtube.com","www.youtube.com","m.youtube.com"].includes(url.hostname.toLowerCase())) return null;
-
-    const match = url.pathname.match(/^\/@([^/]+)\/live\/?$/i);
-    return match ? decodeURIComponent(match[1]) : null;
-  }catch(e){
-    return null;
-  }
+try{
+const url=new URL(valor);
+if(!["youtube.com","www.youtube.com","m.youtube.com"].includes(url.hostname.toLowerCase()))return null;
+const match=url.pathname.match(/^\/@([^/]+)\/live\/?$/i);
+return match?decodeURIComponent(match[1]):null;
+}catch(e){return null;}
 }
 
-async function youtubeApi(endpoint, parametros){
-  const url = new URL("https://www.googleapis.com/youtube/v3/" + endpoint);
-
-  Object.entries({
-    ...parametros,
-    key: YOUTUBE_API_KEY
-  }).forEach(([k,v]) => url.searchParams.set(k,v));
-
-  const resposta = await fetch(url);
-  const dados = await resposta.json();
-
-  if(!resposta.ok){
-    throw new Error(dados.error?.message || "Erro na consulta ao YouTube.");
-  }
-
-  return dados;
+/*
+ * Consulta o Apps Script. A chave da API do YouTube fica no servidor,
+ * nas Propriedades do script, e nunca é enviada pelo HTML.
+ */
+async function resolverTransmissaoAoVivo(item){
+const handle=item.handle||extrairHandleCanal(item.url);
+if(!handle)throw new Error("Não foi possível identificar o canal.");
+const resposta=await chamarControleSessao("youtube",loginAtual,{handle});
+if(!resposta||!resposta.ok)throw new Error(resposta?.message||"Não foi possível localizar a transmissão.");
+if(!resposta.videoId)throw new Error("O servidor não retornou o ID do vídeo.");
+return resposta.videoId;
 }
 
-  async function resolverTransmissaoAoVivo(item){
-  const handle = item.handle || extrairHandleCanal(item.url);
-
-  if(!handle){
-    throw new Error("Não foi possível identificar o canal.");
-  }
-
-  const canais = await youtubeApi("channels", {
-    part: "id",
-    forHandle: handle,
-    maxResults: "1"
-  });
-
-  const canalId = canais.items?.[0]?.id;
-
-  if(!canalId){
-    throw new Error("Canal @" + handle + " não encontrado.");
-  }
-
-  // Primeiro procura uma transmissão ao vivo.
-  const buscaLive = await youtubeApi("search", {
-    part: "id",
-    channelId: canalId,
-    eventType: "live",
-    type: "video",
-    order: "date",
-    maxResults: "1"
-  });
-
-  const videoLive = buscaLive.items?.[0]?.id?.videoId;
-
-  if(videoLive){
-    return videoLive;
-  }
-
-  // Se não houver live, procura a última transmissão encerrada.
-  const buscaGravada = await youtubeApi("search", {
-    part: "id",
-    channelId: canalId,
-    eventType: "completed",
-    type: "video",
-    order: "date",
-    maxResults: "1"
-  });
-
-  const ultimaLive = buscaGravada.items?.[0]?.id?.videoId;
-
-  if(ultimaLive){
-    return ultimaLive;
-  }
-
-  throw new Error(
-    "Nenhuma transmissão ao vivo ou gravação de live encontrada."
-  );
-}
-  
-  //fim adicionei 1
-let selecionado = 0;
-const falhasRecentes = new Map();
-
-/* A tarja fica sempre visível; não depende de eventos dentro do YouTube. */
-function mostrarTarja(){ tarja.style.visibility="visible"; }
-function ocultarTarja(){ /* A tarja é fixa e não é ocultada. */ }
+/* A tarja permanece visível; o recolhimento é controlado pelo botão. */
+function mostrarTarja(){tarja.style.visibility="visible";}
+function ocultarTarja(){/* A tarja não é ocultada automaticamente. */}
 
 function registrarFalha(item,tipo,erro,codigo=""){
-  // Registro remoto de falhas desativado; mantém apenas diagnóstico no console.
-  console.warn("Falha de reprodução:", {canal:item?.titulo||"Canal sem nome", tipo, url:item?.url||"", erro:String(erro||"Falha de reprodução"), codigo:String(codigo||"")});
+console.warn("Falha de reprodução:",{canal:item?.titulo||"Canal sem nome",tipo,url:item?.url||"",erro:String(erro||"Falha de reprodução"),codigo:String(codigo||"")});
 }
 
 function carregarYouTubeAPI(){
-  if(window.YT&&window.YT.Player)return Promise.resolve();
-  if(ytApiPromise)return ytApiPromise;
-  ytApiPromise=new Promise((resolve,reject)=>{
-    const timeout=setTimeout(()=>reject(new Error("Tempo esgotado ao carregar a API do YouTube")),15000);
-    const callbackAnterior=window.onYouTubeIframeAPIReady;
-    window.onYouTubeIframeAPIReady=()=>{
-      clearTimeout(timeout);
-      if(typeof callbackAnterior==="function")callbackAnterior();
-      resolve();
-    };
-    let script=document.querySelector('script[src="https://www.youtube.com/iframe_api"]');
-    if(!script){
-      script=document.createElement("script");
-      script.src="https://www.youtube.com/iframe_api";
-      script.onerror=()=>{clearTimeout(timeout);reject(new Error("Falha ao carregar a API do YouTube"));};
-      document.head.appendChild(script);
-    }
-  });
-  return ytApiPromise;
+if(window.YT&&window.YT.Player)return Promise.resolve();
+if(ytApiPromise)return ytApiPromise;
+ytApiPromise=new Promise((resolve,reject)=>{
+const timeout=setTimeout(()=>{ytApiPromise=null;reject(new Error("Tempo esgotado ao carregar a API do YouTube"));},15000);
+const callbackAnterior=window.onYouTubeIframeAPIReady;
+window.onYouTubeIframeAPIReady=()=>{
+clearTimeout(timeout);
+if(typeof callbackAnterior==="function")callbackAnterior();
+resolve();
+};
+let script=document.querySelector('script[src="https://www.youtube.com/iframe_api"]');
+if(!script){
+script=document.createElement("script");
+script.src="https://www.youtube.com/iframe_api";
+script.onerror=()=>{clearTimeout(timeout);ytApiPromise=null;reject(new Error("Falha ao carregar a API do YouTube"));};
+document.head.appendChild(script);
+}
+});
+return ytApiPromise;
 }
 
 function ativarTelaCheia(){
-  try{
-    if(!document.fullscreenElement&&document.documentElement.requestFullscreen){
-      document.documentElement.requestFullscreen().catch(()=>{});
-    }
-  }catch(e){console.warn("Tela cheia não autorizada:",e);}
+try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});}catch(e){console.warn("Tela cheia não autorizada:",e);}
 }
+
 function obterDeviceId(){
-  let id=localStorage.getItem(DEVICE_KEY);
-  if(!id){id="dev_"+Array.from(crypto.getRandomValues(new Uint8Array(18))).map(n=>n.toString(16).padStart(2,"0")).join("");localStorage.setItem(DEVICE_KEY,id);}
-  return id;
+let id=localStorage.getItem(DEVICE_KEY);
+if(!/^dev_[a-f0-9]{36}$/i.test(id||"")){
+id="dev_"+Array.from(crypto.getRandomValues(new Uint8Array(18))).map(n=>n.toString(16).padStart(2,"0")).join("");
+localStorage.setItem(DEVICE_KEY,id);
+}
+return id;
 }
 
-  
-function chamarControleSessao(action, login, extras = {}) {
-  return new Promise((resolve, reject) => {
-    if (!URL_SESSOES || URL_SESSOES.includes("COLE_AQUI")) {
-      reject(new Error("Falta configurar a URL do Apps Script."));
-      return;
-    }
-
-    const callback = "edifesfCb_" + Date.now() + "_" +
-      Math.floor(Math.random() * 1000000);
-
-    const script = document.createElement("script");
-
-    const timeout = setTimeout(() => {
-      limpar();
-      reject(new Error("O servidor de sessões não respondeu."));
-    }, 12000);
-
-    function limpar() {
-      clearTimeout(timeout);
-      delete window[callback];
-      script.remove();
-    }
-
-    window[callback] = (data) => {
-      limpar();
-      resolve(data);
-    };
-
-    script.onerror = () => {
-      limpar();
-      reject(new Error("Não foi possível acessar o Apps Script."));
-    };
-
-    const params = new URLSearchParams({
-      action,
-      login,
-      device: obterDeviceId(),
-      ...extras,
-      callback,
-      _: String(Date.now())
-    });
-
-    script.src = URL_SESSOES + "?" + params.toString();
-    document.head.appendChild(script);
-  });
+function chamarControleSessao(action,login,extras={}){
+return new Promise((resolve,reject)=>{
+if(!URL_SESSOES||URL_SESSOES.includes("COLE_AQUI")){reject(new Error("Falta configurar a URL do Apps Script."));return;}
+const callback="edifesfCb_"+Date.now()+"_"+Math.floor(Math.random()*1000000);
+const script=document.createElement("script");
+const timeout=setTimeout(()=>{limpar();reject(new Error("O servidor de sessões não respondeu."));},15000);
+function limpar(){clearTimeout(timeout);delete window[callback];script.remove();}
+window[callback]=(data)=>{limpar();resolve(data);};
+script.onerror=()=>{limpar();reject(new Error("Não foi possível acessar o Apps Script."));};
+const params=new URLSearchParams({action,login,device:obterDeviceId(),...extras,callback,_:String(Date.now())});
+script.src=URL_SESSOES+"?"+params.toString();
+document.head.appendChild(script);
+});
 }
 
-  
+let verificacaoAutorizacaoTimer=null;
+let verificacaoEmAndamento=false;
+
 function pararHeartbeat(){if(heartbeatTimer){clearInterval(heartbeatTimer);heartbeatTimer=null;}}
+function pararVerificacaoAutorizacao(){if(verificacaoAutorizacaoTimer){clearInterval(verificacaoAutorizacaoTimer);verificacaoAutorizacaoTimer=null;}}
+
 function exibirLogin(mensagem){
-  pararHeartbeat();document.body.classList.add("bloqueado");telaLogin.style.display="flex";
-  erroLogin.textContent=mensagem||"Digite seu login de acesso para continuar.";
-}
-function iniciarHeartbeat(login){
-  pararHeartbeat();
-  heartbeatTimer=setInterval(async()=>{
-    try{
-      const resposta=await chamarControleSessao("heartbeat",login);
-      if(!resposta.ok){localStorage.removeItem("youtubeIptvLogin");exibirLogin(resposta.message||"Sua sessão não está mais ativa.");}
-    }catch(e){console.warn("Falha temporária ao renovar sessão:",e);}
-  },30000);
+pararHeartbeat();
+document.body.classList.add("bloqueado");
+telaLogin.style.display="flex";
+erroLogin.textContent=mensagem||"Aguardando autorização.";
 }
 
-async function liberarAcesso(login){
-  botaoEntrar.disabled=true;
-  erroLogin.textContent="Verificando dispositivo...";
-
-  try{
-    // Primeiro, verifica se o login pode utilizar este dispositivo.
-    const resposta=await chamarControleSessao("claim",login);
-
-    if(!resposta.ok){
-      localStorage.removeItem("youtubeIptvLogin");
-      erroLogin.textContent=resposta.message||"Acesso negado.";
-      return false;
-    }
-
-    // Somente depois da autorização solicita a lista privada.
-    erroLogin.textContent="Acesso autorizado. Carregando lista privada...";
-
-    const listaCarregada=await carregarLista(login);
-
-    if(!listaCarregada){
-      // Se a lista falhar, libera a sessão para não prender o login.
-      try{
-        await chamarControleSessao("release",login);
-      }catch(e){
-        console.warn("Não foi possível liberar a sessão:",e);
-      }
-
-      localStorage.removeItem("youtubeIptvLogin");
-      document.body.classList.add("bloqueado");
-      telaLogin.style.display="flex";
-
-      return false;
-    }
-
-    // Libera o player somente depois que a lista foi carregada.
-    document.body.classList.remove("bloqueado");
-    telaLogin.style.display="none";
-
-    localStorage.setItem("youtubeIptvLogin",login);
-
-    ativarTelaCheia();
-    iniciarHeartbeat(login);
-
-    return true;
-
-  }catch(e){
-    console.error(e);
-    erroLogin.textContent=
-      "Não foi possível verificar o login ou carregar a lista privada. Confira o Apps Script.";
-    return false;
-
-  }finally{
-    botaoEntrar.disabled=false;
-  }
+function iniciarHeartbeat(mac){
+pararHeartbeat();
+heartbeatTimer=setInterval(async()=>{
+try{
+const resposta=await chamarControleSessao("heartbeat",mac);
+if(!resposta.ok){
+pararHeartbeat();
+document.body.classList.add("bloqueado");
+telaLogin.style.display="flex";
+erroLogin.textContent=resposta.message||"Dispositivo não autorizado.";
+iniciarVerificacaoAutorizacao(mac);
+}
+}catch(e){console.warn("Falha temporária ao renovar sessão:",e);}
+},30000);
 }
 
-document.addEventListener("click",()=>{if(!document.fullscreenElement)ativarTelaCheia();});
-document.addEventListener("touchend",()=>{if(!document.fullscreenElement)ativarTelaCheia();},{passive:true});
+async function liberarAcesso(mac){
+erroLogin.textContent="Autorização encontrada. Carregando lista privada...";
+try{
+const listaCarregada=await carregarLista(mac);
+if(!listaCarregada){
+try{await chamarControleSessao("release",mac);}catch(e){console.warn("Não foi possível liberar a sessão:",e);}
+exibirLogin(erroLogin.textContent||"Não foi possível carregar a lista.");
+iniciarVerificacaoAutorizacao(mac);
+return false;
+}
+pararVerificacaoAutorizacao();
+loginAtual=mac;
+document.body.classList.remove("bloqueado");
+telaLogin.style.display="none";
+ativarTelaCheia();
+iniciarHeartbeat(mac);
+return true;
+}catch(e){
+console.error("Erro ao liberar acesso:",e);
+try{await chamarControleSessao("release",mac);}catch(erro){console.warn("Não foi possível liberar a sessão:",erro);}
+exibirLogin("Acesso autorizado, mas ocorreu um erro ao carregar o player.");
+iniciarVerificacaoAutorizacao(mac);
+return false;
+}
+}
+
+async function verificarAutorizacao(mac){
+if(verificacaoEmAndamento)return;
+verificacaoEmAndamento=true;
+try{
+const resposta=await chamarControleSessao("claim",mac);
+if(resposta&&resposta.ok){
+pararVerificacaoAutorizacao();
+const sucesso=await liberarAcesso(mac);
+if(!sucesso)console.warn("Não foi possível concluir a liberação.");
+return;
+}
+if(resposta&&resposta.code==="IN_USE"){
+erroLogin.textContent="Este dispositivo já está sendo utilizado em outro aparelho. Aguardando liberação.";
+return;
+}
+erroLogin.textContent="Dispositivo cadastrado. Aguardando autorização do administrador.";
+}catch(e){
+console.warn("Erro ao verificar autorização:",e);
+erroLogin.textContent="Não foi possível consultar o servidor. Tentando novamente...";
+}finally{verificacaoEmAndamento=false;}
+}
+
+function iniciarVerificacaoAutorizacao(mac){
+pararVerificacaoAutorizacao();
+verificarAutorizacao(mac);
+verificacaoAutorizacaoTimer=setInterval(()=>verificarAutorizacao(mac),15000);
+}
 
 async function inicializarAcesso(){
-  // A validação dos códigos acontece exclusivamente no Google Apps Script.
-  // Não baixar nem publicar a lista de logins no navegador.
-  botaoEntrar.disabled = false;
-  erroLogin.textContent = "";
-  await validarLoginSalvo();
+document.body.classList.add("bloqueado");
+telaLogin.style.display="flex";
+let mac;
+try{mac=obterDeviceId().toUpperCase();}catch(e){
+erroLogin.textContent="Não foi possível identificar este dispositivo. Abra a página em uma conexão HTTPS.";
+console.error(e);
+return;
 }
-
-
-async function validarLoginSalvo() {
-  const salvo = localStorage.getItem("youtubeIptvLogin");
-
-  // Se não existe login salvo, solicita o acesso.
-  if (!salvo) {
-    exibirLogin("Digite seu login de acesso para continuar.");
-    return false;
-  }
-
-  try {
-    // O Apps Script verifica se o login ainda existe
-    // e se pertence a este dispositivo.
-    const ok = await liberarAcesso(salvo);
-
-    if (!ok) {
-      exibirLogin(
-        erroLogin.textContent ||
-        "Login inválido ou acesso não autorizado."
-      );
-      return false;
-    }
-
-    return true;
-
-  } catch (erro) {
-    console.error("Erro ao validar login salvo:", erro);
-    exibirLogin(
-      "Não foi possível verificar seu acesso. Tente novamente."
-    );
-    return false;
-  }
+campoLogin.value=mac;
+erroLogin.textContent="Registrando dispositivo no servidor...";
+try{
+const cadastro=await chamarControleSessao("register",mac);
+if(!cadastro||!cadastro.ok){erroLogin.textContent=cadastro?.message||"Não foi possível cadastrar o dispositivo.";return;}
+console.log("Cadastro do dispositivo:",cadastro);
+erroLogin.textContent="Dispositivo cadastrado. Aguardando autorização...";
+iniciarVerificacaoAutorizacao(mac);
+}catch(e){
+console.error("Erro no cadastro automático:",e);
+erroLogin.textContent="Não foi possível acessar o servidor. Atualize a página para tentar novamente.";
 }
-
-  
-
-document.getElementById("caixaLogin").addEventListener("submit", async e => {
-  e.preventDefault();
-
-  const login = campoLogin.value.trim().toUpperCase();
-
-  if (!/^[A-Z0-9]{6}$/.test(login)) {
-    erroLogin.textContent = "Digite um login válido de 6 caracteres.";
-    campoLogin.select();
-    return;
-  }
-
-  await liberarAcesso(login);
-});
-
-
+}
 
 function atualizarBotoesNavegacao(){botaoCanalAnterior.disabled=botaoProximoCanal.disabled=videos.length<=1;}
 
 function navegarCanal(direcao){
-  if(!videos.length)return;
-  selecionado=(selecionado+direcao+videos.length)%videos.length;
-  const item=videos[selecionado];
-  if(menuD4.value)menuD4.value=item.titulo;
-  [...lista.children].forEach((b,i)=>b.classList.toggle("ativo",i===selecionado));
-  criarPlayer();
+if(!videos.length)return;
+selecionado=(selecionado+direcao+videos.length)%videos.length;
+const item=videos[selecionado];
+if(menuD4.value)menuD4.value=item.titulo;
+[...lista.children].forEach((b,i)=>b.classList.toggle("ativo",i===selecionado));
+criarPlayer();
 }
 
-/*
- * Identifica transmissões ao vivo usando os campos do youtube.txt
- * e os formatos comuns de URL do YouTube.
- */
 function ehTransmissaoAoVivo(item){
-  if(!item)return false;
-
-  const categoria=String(item.categoria||"").trim().toLowerCase();
-  const classificacao=String(item.classificacao||"").trim().toLowerCase();
-  const titulo=String(item.titulo||"").trim().toLowerCase();
-  const url=String(item.url||"").trim().toLowerCase();
-
-  if(["live","ao vivo"].includes(categoria))return true;
-  if(["live","ao vivo"].includes(classificacao))return true;
-
-  // URLs do YouTube com o caminho /live, como /@canal/live.
-  if(/youtube\.com\/.*\/live(?:[/?#]|$)/i.test(url))return true;
-
-  // Também reconhece URLs que contenham /live no caminho.
-  try{
-    const endereco=new URL(url);
-    if(
-      (endereco.hostname==="youtube.com"||
-       endereco.hostname==="www.youtube.com"||
-       endereco.hostname==="m.youtube.com") &&
-      /\/live\/?$/i.test(endereco.pathname)
-    )return true;
-  }catch(e){}
-
-  if(/\bao vivo\b/.test(titulo))return true;
-
-  return false;
+if(!item)return false;
+const categoria=String(item.categoria||"").trim().toLowerCase();
+const classificacao=String(item.classificacao||"").trim().toLowerCase();
+const titulo=String(item.titulo||"").trim().toLowerCase();
+const url=String(item.url||"").trim().toLowerCase();
+if(["live","ao vivo"].includes(categoria))return true;
+if(["live","ao vivo"].includes(classificacao))return true;
+if(/youtube\.com\/.*\/live(?:[/?#]|$)/i.test(url))return true;
+try{
+const endereco=new URL(url);
+if(["youtube.com","www.youtube.com","m.youtube.com"].includes(endereco.hostname)&&/\/live\/?$/i.test(endereco.pathname))return true;
+}catch(e){}
+if(/\bao vivo\b/.test(titulo))return true;
+return false;
 }
 
-/*
- * Avança somente para outro vídeo gravado do YouTube.
- * Nunca muda automaticamente para rádio, M3U/M3U8 ou Live.
- */
 function avancarParaProximoGravado(itemAtual,geracaoAtual){
-  if(!itemAtual||itemAtual.tipo!=="youtube")return;
-  if(ehTransmissaoAoVivo(itemAtual))return;
-
-  // Ignora eventos atrasados de um player que já foi substituído.
-  if(geracaoAtual!==geracaoPlayer)return;
-  if(videos[selecionado]!==itemAtual)return;
-
-  const total=videos.length;
-  if(total<=1)return;
-
-  for(let passo=1;passo<total;passo++){
-    const indice=(selecionado+passo)%total;
-    const candidato=videos[indice];
-
-    if(
-      candidato &&
-      candidato.tipo==="youtube" &&
-      !ehTransmissaoAoVivo(candidato)
-    ){
-      selecionado=indice;
-
-      if(menuD4.value){
-        menuD4.value=candidato.titulo;
-      }
-
-      [...lista.children].forEach((b,i)=>{
-        b.classList.toggle("ativo",i===selecionado);
-      });
-
-      criarPlayer();
-      return;
-    }
-  }
-
-  // Nenhum outro vídeo gravado disponível: mantém o atual.
+if(!itemAtual||itemAtual.tipo!=="youtube")return;
+if(ehTransmissaoAoVivo(itemAtual))return;
+if(geracaoAtual!==geracaoPlayer)return;
+if(videos[selecionado]!==itemAtual)return;
+const total=videos.length;
+if(total<=1)return;
+for(let passo=1;passo<total;passo++){
+const indice=(selecionado+passo)%total;
+const candidato=videos[indice];
+if(candidato&&candidato.tipo==="youtube"&&!ehTransmissaoAoVivo(candidato)){
+selecionado=indice;
+if(menuD4.value)menuD4.value=candidato.titulo;
+[...lista.children].forEach((b,i)=>b.classList.toggle("ativo",i===selecionado));
+criarPlayer();
+return;
+}
+}
 }
 
 botaoCanalAnterior.addEventListener("click",()=>navegarCanal(-1));
 botaoProximoCanal.addEventListener("click",()=>navegarCanal(1));
 
 function preencherSelect(select,valores){
-  select.replaceChildren();
-  const inicial=document.createElement("option");inicial.value="";inicial.textContent="";select.appendChild(inicial);
-  [...new Set(valores.filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR")).forEach(valor=>{
-    const option=document.createElement("option");option.value=valor;option.textContent=valor;select.appendChild(option);
-  });
-  select.value="";
+select.replaceChildren();
+const inicial=document.createElement("option");inicial.value="";inicial.textContent="";select.appendChild(inicial);
+[...new Set(valores.filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR")).forEach(valor=>{const option=document.createElement("option");option.value=valor;option.textContent=valor;select.appendChild(option);});
+select.value="";
 }
 function mostrarGrupo(nome,mostrar){grupos[nome].hidden=!mostrar;}
 function limparAbaixo(nivel){
-  if(nivel<=1){menuB2.value="";mostrarGrupo("B2",false);}
-  if(nivel<=2){menuC3.value="";mostrarGrupo("C3",false);}
-  if(nivel<=3){menuD4.value="";mostrarGrupo("D4",false);}
+if(nivel<=1){menuB2.value="";mostrarGrupo("B2",false);}
+if(nivel<=2){menuC3.value="";mostrarGrupo("C3",false);}
+if(nivel<=3){menuD4.value="";mostrarGrupo("D4",false);}
 }
-
-  
 
 function aplicarFiltros(){
-  const tema=menuA1.value;
-  const categoria=menuB2.value;
-  const classificacao=menuC3.value;
-
-  videos=todosVideos.filter(v=>
-    (!tema||v.tema===tema)&&
-    (!categoria||v.categoria===categoria)&&
-    (!classificacao||v.classificacao===classificacao)
-  );
-
-  // Atualiza o D4 sem perder o canal selecionado.
-  if(!modoPesquisa && tema && categoria && classificacao){
-
-    const episodioAnterior=menuD4.value;
-
-    preencherSelect(
-      menuD4,
-      videos.map(v=>v.titulo)
-    );
-
-    if(episodioAnterior && videos.some(v=>v.titulo===episodioAnterior)){
-      menuD4.value=episodioAnterior;
-    }
-
-    mostrarGrupo("D4",videos.length>0);
-  }
-
-  // A partir daqui, continua a atualização normal do player.
-  const episodio=menuD4.value;
-
-  lista.replaceChildren();
-
-  const area=document.getElementById("player");
-
-  if(hlsInstance){
-    try{hlsInstance.destroy();}catch(e){}
-    hlsInstance=null;
-  }
-
-  if(ytPlayerApi){
-    try{ytPlayerApi.destroy();}catch(e){}
-    ytPlayerApi=null;
-  }
-
-  area.replaceChildren();
-  player=null;
-
-  if(!videos.length){
-    atualizarBotoesNavegacao();
-    status.textContent=tema
-      ?"Nenhum vídeo nesta seleção."
-      :"Selecione os menus acima.";
-    return;
-  }
-
-  videos.forEach((video,index)=>{
-    const botao=document.createElement("button");
-    botao.textContent=`${index+1}. ${video.titulo}`;
-
-    botao.addEventListener("click",()=>{
-      selecionado=index;
-      criarPlayer();
-    });
-
-    lista.appendChild(botao);
-  });
-
-  selecionado=episodio
-    ?videos.findIndex(v=>v.titulo===episodio)
-    :0;
-
-  if(selecionado<0)selecionado=0;
-
-  atualizarBotoesNavegacao();
-  status.textContent=`${videos.length} vídeo(s).`;
-
-  criarPlayer();
+const tema=menuA1.value;
+const categoria=menuB2.value;
+const classificacao=menuC3.value;
+videos=todosVideos.filter(v=>(!tema||v.tema===tema)&&(!categoria||v.categoria===categoria)&&(!classificacao||v.classificacao===classificacao));
+if(!modoPesquisa&&tema&&categoria&&classificacao){
+const episodioAnterior=menuD4.value;
+preencherSelect(menuD4,videos.map(v=>v.titulo));
+if(episodioAnterior&&videos.some(v=>v.titulo===episodioAnterior))menuD4.value=episodioAnterior;
+mostrarGrupo("D4",videos.length>0);
+}
+const episodio=menuD4.value;
+lista.replaceChildren();
+const area=document.getElementById("player");
+if(hlsInstance){try{hlsInstance.destroy();}catch(e){}hlsInstance=null;}
+if(ytPlayerApi){try{ytPlayerApi.destroy();}catch(e){}ytPlayerApi=null;}
+area.replaceChildren();player=null;
+if(!videos.length){
+atualizarBotoesNavegacao();
+status.textContent=tema?"Nenhum vídeo nesta seleção.":"Selecione os menus acima.";
+return;
+}
+videos.forEach((video,index)=>{
+const botao=document.createElement("button");
+botao.textContent=`${index+1}. ${video.titulo}`;
+botao.addEventListener("click",()=>{selecionado=index;criarPlayer();});
+lista.appendChild(botao);
+});
+selecionado=episodio?videos.findIndex(v=>v.titulo===episodio):0;
+if(selecionado<0)selecionado=0;
+atualizarBotoesNavegacao();
+status.textContent=`${videos.length} vídeo(s).`;
+criarPlayer();
 }
 
-
-
-  
-  menuA1.addEventListener("change", async () => {
-  limparAbaixo(1);
-
-  const tema = menuA1.value;
-
-  if (tema === "Pesquisa") {
-    ativarPesquisa(true);
-    videos = [];
-    atualizarBotoesNavegacao();
-    document.getElementById("player").replaceChildren();
-    return;
-  }
-
-  if (!tema) {
-    todosVideos = [];
-    videos = [];
-    limparPlayerPesquisa();
-    atualizarBotoesNavegacao();
-    return;
-  }
-
-  ativarPesquisa(false);
-
-  // Carrega somente a aba escolhida no menu A1.
-  await carregarAba(loginAtual, tema);
+menuA1.addEventListener("change",async()=>{
+limparAbaixo(1);
+const tema=menuA1.value;
+if(tema==="Pesquisa"){
+ativarPesquisa(true);videos=[];atualizarBotoesNavegacao();document.getElementById("player").replaceChildren();return;
+}
+if(!tema){todosVideos=[];videos=[];limparPlayerPesquisa();atualizarBotoesNavegacao();return;}
+ativarPesquisa(false);
+await carregarAba(loginAtual,tema);
 });
-  
+
 menuB2.addEventListener("change",()=>{
-  limparAbaixo(2);const tema=menuA1.value,categoria=menuB2.value;
-  if(tema&&categoria){preencherSelect(menuC3,todosVideos.filter(v=>v.tema===tema&&v.categoria===categoria).map(v=>v.classificacao));mostrarGrupo("C3",true);}
-  aplicarFiltros();
+limparAbaixo(2);
+const tema=menuA1.value,categoria=menuB2.value;
+if(tema&&categoria){preencherSelect(menuC3,todosVideos.filter(v=>v.tema===tema&&v.categoria===categoria).map(v=>v.classificacao));mostrarGrupo("C3",true);}
+aplicarFiltros();
 });
 
-
-  
 menuC3.addEventListener("change",()=>{
-  if(modoPesquisa){
-    if(menuC3.value==="")return;
-    const indice=Number(menuC3.value);
-    if(!Number.isInteger(indice)||indice<0||indice>=videos.length)return;
-    selecionado=indice;
-    criarPlayer();
-    return;
-  }
-
-  limparAbaixo(3);
-  aplicarFiltros();
+if(modoPesquisa){
+if(menuC3.value==="")return;
+const indice=Number(menuC3.value);
+if(!Number.isInteger(indice)||indice<0||indice>=videos.length)return;
+selecionado=indice;criarPlayer();return;
+}
+limparAbaixo(3);
+aplicarFiltros();
 });
-
-
-  
 menuD4.addEventListener("change",aplicarFiltros);
 
 function limparPlayerPesquisa(){
-  limparTemporizadorPlayerExterno();
-  geracaoPlayer++;
-  if(hlsInstance){try{hlsInstance.destroy();}catch(e){}hlsInstance=null;}
-  if(ytPlayerApi){try{ytPlayerApi.destroy();}catch(e){}ytPlayerApi=null;}
-  document.getElementById("player").replaceChildren();
-  player=null;
+limparTemporizadorPlayerExterno();
+geracaoPlayer++;
+if(hlsInstance){try{hlsInstance.destroy();}catch(e){}hlsInstance=null;}
+if(ytPlayerApi){try{ytPlayerApi.destroy();}catch(e){}ytPlayerApi=null;}
+document.getElementById("player").replaceChildren();player=null;
 }
 
 function limparTemporizadorPlayerExterno(){
-  if(temporizadorPlayerExterno !== null){
-    clearTimeout(temporizadorPlayerExterno);
-    temporizadorPlayerExterno = null;
-  }
+if(temporizadorPlayerExterno!==null){clearTimeout(temporizadorPlayerExterno);temporizadorPlayerExterno=null;}
 }
 
-// Verifica se a URL original contém autoplay=1.
 function temAutoplayLiberado(url){
-  try{
-    return new URL(url, location.href)
-      .searchParams.get("autoplay") === "1";
-  }catch(e){
-    return /(?:[?&])autoplay=1(?:&|#|$)/i.test(String(url));
-  }
+try{return new URL(url,location.href).searchParams.get("autoplay")==="1";}catch(e){return/(?:[?&])autoplay=1(?:&|#|$)/i.test(String(url));}
 }
 
-// Função única para criar e controlar todos os players externos.
-function criarIframeExterno(item, geracao, urlFinal, urlOriginal){
-
-  const area = document.getElementById("player");
-  const iframe = document.createElement("iframe");
-
-  // O player edifesf1.github.io/s precisa receber os cliques diretamente.
-  let ehPlayerEdifesf = false;
-  try {
-    const enderecoOriginal = new URL(urlOriginal, location.href);
-    ehPlayerEdifesf =
-      enderecoOriginal.hostname.toLowerCase() === "edifesf1.github.io" &&
-      /^\/s\/?$/i.test(enderecoOriginal.pathname);
-  } catch(e) {}
-
-  let liberarClique = temAutoplayLiberado(urlOriginal) || ehPlayerEdifesf;
-
-  iframe.title = item.titulo || "Player externo";
-
-  iframe.src = urlFinal;
-  iframe.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media; clipboard-write";
-  iframe.allowFullscreen = true;
-  iframe.referrerPolicy = "strict-origin-when-cross-origin";
-  iframe.setAttribute("allowtransparency", "true");
-  iframe.tabIndex = 0;
-
-  iframe.style.cssText =
-    "display:block;width:100%;height:100%;border:0;background:#000;";
-
-  // Se não houver autoplay=1, cria a camada de bloqueio.
-  if(!liberarClique){
-
-    const moldura = document.createElement("div");
-
-    moldura.style.cssText =
-      "position:absolute;inset:0;width:100%;height:100%;overflow:hidden;background:#000;";
-
-    const bloqueio = document.createElement("div");
-
-    bloqueio.setAttribute("aria-label","Controles internos bloqueados");
-    bloqueio.setAttribute("role","presentation");
-
-    bloqueio.style.cssText = [
-      "position:absolute",
-      "inset:0",
-      "z-index:5",
-      "background:transparent",
-      "pointer-events:none",
-      "outline:none",
-      "cursor:default"
-    ].join(";");
-
-    let bloqueioAtivo = false;
-
-    function iniciarContagem(){
-
-      if(
-        bloqueioAtivo ||
-        temporizadorPlayerExterno !== null
-      ) return;
-
-      temporizadorPlayerExterno = setTimeout(()=>{
-
-        temporizadorPlayerExterno = null;
-
-        // Ignora temporizadores de players que já foram substituídos.
-        if(
-          geracao !== geracaoPlayer ||
-          !area.contains(moldura)
-        ) return;
-
-        bloqueioAtivo = true;
-
-        bloqueio.style.pointerEvents = "auto";
-
-        try{
-          iframe.blur();
-        }catch(e){}
-
-        status.textContent =
-          "Player externo iniciado. Navegação interna bloqueada.";
-
-        console.log(
-          "Bloqueio do player externo ativado:",
-          item.titulo
-        );
-
-      },2500);
-    }
-
-    // Inicia a contagem quando o iframe recebe foco ou clique.
-    iframe.addEventListener("focus", iniciarContagem);
-    iframe.addEventListener("pointerdown", iniciarContagem);
-
-    moldura.appendChild(iframe);
-    moldura.appendChild(bloqueio);
-
-    area.appendChild(moldura);
-
-  }else{
-
-    // autoplay=1 mantém a interação liberada.
-    area.appendChild(iframe);
-
-    console.log(
-      "Interação liberada para player externo:",
-      item.titulo
-    );
-  }
-
-  player = iframe;
-
-  status.textContent = "Carregando player externo: " + item.titulo;
-
-  iframe.addEventListener("load",()=>{
-
-    if(geracao !== geracaoPlayer) return;
-
-    status.textContent =
-      "Player externo carregado: " + item.titulo;
-
-  });
-
-  iframe.addEventListener("error",()=>{
-
-    if(geracao !== geracaoPlayer) return;
-
-    status.textContent =
-      "Não foi possível carregar o player externo.";
-
-  });
-
+function criarIframeExterno(item,geracao,urlFinal,urlOriginal){
+const area=document.getElementById("player");
+const iframe=document.createElement("iframe");
+let ehPlayerEdifesf=false;
+try{
+const enderecoOriginal=new URL(urlOriginal,location.href);
+ehPlayerEdifesf=enderecoOriginal.hostname.toLowerCase()==="edifesf1.github.io"&&/^\/s\/?$/i.test(enderecoOriginal.pathname);
+}catch(e){}
+const liberarClique=temAutoplayLiberado(urlOriginal)||ehPlayerEdifesf;
+iframe.title=item.titulo||"Player externo";
+iframe.src=urlFinal;
+iframe.allow="autoplay; fullscreen; picture-in-picture; encrypted-media; clipboard-write";
+iframe.allowFullscreen=true;
+iframe.referrerPolicy="strict-origin-when-cross-origin";
+iframe.setAttribute("allowtransparency","true");
+iframe.tabIndex=0;
+iframe.style.cssText="display:block;width:100%;height:100%;border:0;background:#000;";
+if(!liberarClique){
+const moldura=document.createElement("div");
+moldura.style.cssText="position:absolute;inset:0;width:100%;height:100%;overflow:hidden;background:#000;";
+const bloqueio=document.createElement("div");
+bloqueio.setAttribute("aria-label","Controles internos bloqueados");
+bloqueio.setAttribute("role","presentation");
+bloqueio.style.cssText=["position:absolute","inset:0","z-index:5","background:transparent","pointer-events:none","outline:none","cursor:default"].join(";");
+let bloqueioAtivo=false;
+function iniciarContagem(){
+if(bloqueioAtivo||temporizadorPlayerExterno!==null)return;
+temporizadorPlayerExterno=setTimeout(()=>{
+temporizadorPlayerExterno=null;
+if(geracao!==geracaoPlayer||!area.contains(moldura))return;
+bloqueioAtivo=true;
+bloqueio.style.pointerEvents="auto";
+try{iframe.blur();}catch(e){}
+status.textContent="Player externo iniciado. Navegação interna bloqueada.";
+console.log("Bloqueio do player externo ativado:",item.titulo);
+},2500);
+}
+iframe.addEventListener("focus",iniciarContagem);
+iframe.addEventListener("pointerdown",iniciarContagem);
+moldura.appendChild(iframe);moldura.appendChild(bloqueio);area.appendChild(moldura);
+}else{
+area.appendChild(iframe);
+console.log("Interação liberada para player externo:",item.titulo);
+}
+player=iframe;
+status.textContent="Carregando player externo: "+item.titulo;
+iframe.addEventListener("load",()=>{if(geracao===geracaoPlayer)status.textContent="Player externo carregado: "+item.titulo;});
+iframe.addEventListener("error",()=>{if(geracao===geracaoPlayer)status.textContent="Não foi possível carregar o player externo.";});
 }
 
-function ativarPesquisa(ativar) {
-  modoPesquisa = ativar;
-  campoPesquisa.style.display = ativar ? "block" : "none";
-  menuB2.style.display = ativar ? "none" : "";
-  mostrarGrupo("B2", ativar);
-  mostrarGrupo("C3", ativar);
-  mostrarGrupo("D4", false);
-
-  if (ativar) {
-    limparPlayerPesquisa();
-    videos = [];
-    selecionado = 0;
-    campoPesquisa.value = "";
-    menuC3.replaceChildren();
-    const opcao = document.createElement("option");
-    opcao.value = "";
-    opcao.textContent = "Digite para pesquisar";
-    menuC3.appendChild(opcao);
-    menuC3.disabled = true;
-    atualizarBotoesNavegacao();
-    status.textContent = "Digite o nome de um canal ou conteúdo.";
-    campoPesquisa.focus();
-  } else {
-    menuC3.disabled = false;
-    campoPesquisa.value = "";
-  }
+function ativarPesquisa(ativar){
+modoPesquisa=ativar;
+campoPesquisa.style.display=ativar?"block":"none";
+menuB2.style.display=ativar?"none":"";
+mostrarGrupo("B2",ativar);
+mostrarGrupo("C3",ativar);
+mostrarGrupo("D4",false);
+if(ativar){
+limparPlayerPesquisa();videos=[];selecionado=0;campoPesquisa.value="";menuC3.replaceChildren();
+const opcao=document.createElement("option");opcao.value="";opcao.textContent="Digite para pesquisar";menuC3.appendChild(opcao);
+menuC3.disabled=true;atualizarBotoesNavegacao();status.textContent="Digite o nome de um canal ou conteúdo.";campoPesquisa.focus();
+}else{menuC3.disabled=false;campoPesquisa.value="";}
 }
 
-function pesquisarConteudo() {
-  if (!modoPesquisa) return;
-
-  const termo = campoPesquisa.value.trim().toLocaleLowerCase("pt-BR");
-  // A pesquisa considera somente os dois últimos campos: classificação (C3) e título (D4).
-  const encontrados = termo
-    ? todosVideos.filter(v =>
-        [v.classificacao, v.titulo]
-          .some(valor => String(valor || "").toLocaleLowerCase("pt-BR").includes(termo))
-      )
-    : [];
-
-  // Ao mudar a busca, interrompe o conteúdo anterior para não deixar um vídeo antigo tocando.
-  limparPlayerPesquisa();
-  videos = encontrados;
-  selecionado = 0;
-  menuC3.replaceChildren();
-
-  const inicial = document.createElement("option");
-  inicial.value = "";
-  inicial.textContent = termo
-    ? (encontrados.length
-        ? `${encontrados.length} resultado(s) encontrado(s)`
-        : "Nenhum resultado encontrado")
-    : "Digite para pesquisar";
-  menuC3.appendChild(inicial);
-
-  encontrados.forEach((video, indice) => {
-    const opcao = document.createElement("option");
-    opcao.value = String(indice);
-    // Mostra juntos os campos C3 e D4 no resultado.
-    opcao.textContent = [video.classificacao, video.titulo].filter(Boolean).join(" - ");
-    menuC3.appendChild(opcao);
-  });
-
-  menuC3.disabled = encontrados.length === 0;
-  atualizarBotoesNavegacao();
-  status.textContent = encontrados.length
-    ? `${encontrados.length} resultado(s). Selecione um conteúdo para reproduzir.`
-    : (termo ? "Nenhum conteúdo corresponde à pesquisa." : "Digite o nome de um canal ou conteúdo.");
+function pesquisarConteudo(){
+if(!modoPesquisa)return;
+const termo=campoPesquisa.value.trim().toLocaleLowerCase("pt-BR");
+const encontrados=termo?todosVideos.filter(v=>[v.classificacao,v.titulo].some(valor=>String(valor||"").toLocaleLowerCase("pt-BR").includes(termo))):[];
+limparPlayerPesquisa();videos=encontrados;selecionado=0;menuC3.replaceChildren();
+const inicial=document.createElement("option");inicial.value="";
+inicial.textContent=termo?(encontrados.length?`${encontrados.length} resultado(s) encontrado(s)`:"Nenhum resultado encontrado"):"Digite para pesquisar";
+menuC3.appendChild(inicial);
+encontrados.forEach((video,indice)=>{
+const opcao=document.createElement("option");opcao.value=String(indice);
+opcao.textContent=[video.classificacao,video.titulo].filter(Boolean).join(" - ");
+menuC3.appendChild(opcao);
+});
+menuC3.disabled=encontrados.length===0;
+atualizarBotoesNavegacao();
+status.textContent=encontrados.length?`${encontrados.length} resultado(s). Selecione um conteúdo para reproduzir.`:(termo?"Nenhum conteúdo corresponde à pesquisa.":"Digite o nome de um canal ou conteúdo.");
 }
-
-campoPesquisa.addEventListener("input", pesquisarConteudo);
+campoPesquisa.addEventListener("input",pesquisarConteudo);
 
 function extrairId(valor){
-  try{
-    const url=new URL(valor);
-    if(url.hostname==="youtu.be")return url.pathname.split("/").filter(Boolean)[0]||null;
-    if(!["youtube.com","www.youtube.com","m.youtube.com","youtube-nocookie.com","www.youtube-nocookie.com"].includes(url.hostname))return null;
-    if(url.pathname==="/watch")return url.searchParams.get("v");
-    const partes=url.pathname.split("/").filter(Boolean);
-    if(["embed","shorts","live","v"].includes(partes[0]))return partes[1]||null;
-    return null;
-  }catch(e){return null;}
+try{
+const url=new URL(valor);
+if(url.hostname==="youtu.be")return url.pathname.split("/").filter(Boolean)[0]||null;
+if(!["youtube.com","www.youtube.com","m.youtube.com","youtube-nocookie.com","www.youtube-nocookie.com"].includes(url.hostname))return null;
+if(url.pathname==="/watch")return url.searchParams.get("v");
+const partes=url.pathname.split("/").filter(Boolean);
+if(["embed","shorts","live","v"].includes(partes[0]))return partes[1]||null;
+return null;
+}catch(e){return null;}
 }
 
-
-  
-// Converte somente fluxos HLS em HTTP para o proxy HTTPS gratuito do Render.
-// Links HTTPS continuam sendo carregados diretamente pelo HLS.js.
 function urlHLSParaReproducao(url){
-  const endereco = new URL(url, location.href);
-
-  if(endereco.protocol === "http:"){
-    return "https://player-http-online.onrender.com/proxy?url=" +
-      encodeURIComponent(endereco.href);
-  }
-
-  return endereco.href;
+const endereco=new URL(url,location.href);
+if(endereco.protocol==="http:")return "https://player-http-online.onrender.com/proxy?url="+encodeURIComponent(endereco.href);
+return endereco.href;
 }
 
 function criarPlayer(){
-  if(!videos.length)return;
-  const item=videos[selecionado];if(!item)return;
-  limparTemporizadorPlayerExterno();
-  const area=document.getElementById("player"),geracao=++geracaoPlayer;
-  if(ytPlayerApi){try{ytPlayerApi.destroy();}catch(e){}ytPlayerApi=null;}
-  if(hlsInstance){try{hlsInstance.destroy();}catch(e){}hlsInstance=null;}
-  area.replaceChildren();player=null;
-  //adicionei
-  // Resolve o canal do YouTube e procura sua transmissão ao vivo.
+if(!videos.length)return;
+const item=videos[selecionado];if(!item)return;
+limparTemporizadorPlayerExterno();
+const area=document.getElementById("player"),geracao=++geracaoPlayer;
+if(ytPlayerApi){try{ytPlayerApi.destroy();}catch(e){}ytPlayerApi=null;}
+if(hlsInstance){try{hlsInstance.destroy();}catch(e){}hlsInstance=null;}
+area.replaceChildren();player=null;
+
+// Resolve o canal pelo Apps Script, sem expor a chave do YouTube no navegador.
 if(item.tipo==="youtube-channel"){
-
-  status.textContent="Localizando transmissão ao vivo: "+item.titulo;
-
-  resolverTransmissaoAoVivo(item)
-    .then(videoId=>{
-
-      if(geracao!==geracaoPlayer)return;
-
-      item.id=videoId;
-      item.tipo="youtube";
-
-      criarPlayer();
-
-    })
-    .catch(erro=>{
-
-      if(geracao!==geracaoPlayer)return;
-
-      status.textContent="Não foi possível abrir "+item.titulo+": "+erro.message;
-
-      console.error("Erro ao localizar transmissão:",erro);
-
-    });
-
-  return;
+status.textContent="Localizando transmissão ao vivo: "+item.titulo;
+resolverTransmissaoAoVivo(item).then(videoId=>{
+if(geracao!==geracaoPlayer)return;
+item.id=videoId;item.tipo="youtube";criarPlayer();
+}).catch(erro=>{
+if(geracao!==geracaoPlayer)return;
+status.textContent="Não foi possível abrir "+item.titulo+": "+erro.message;
+console.error("Erro ao localizar transmissão:",erro);
+});
+return;
 }
 
-  // PLAYLIST M3U8 EXTERNA: LEITURA GENÉRICA PELO GITHUB
-  // Funciona com CNN, RTP, TVI e novos arquivos da pasta linksm3u8.
-
-
-if(item.tipo === "m3u-ref"){
-
-    const urlArquivo = item.urlM3uRef || item.url;
-
-    // RTP1: abre o arquivo diretamente pelo player minimalista do Render.
-    let ehRTP1 = false;
-
-    try{
-      ehRTP1 = new URL(urlArquivo).pathname
-        .toLowerCase()
-        .endsWith("/rtp1.m3u8");
-    }catch(e){}
-
-    if(ehRTP1){
-
-      const enderecoRender = new URL(
-        "https://player-http-online.onrender.com/"
-      );
-
-      enderecoRender.searchParams.set("url", urlArquivo);
-      enderecoRender.searchParams.set("embed", "1");
-
-      const iframe = document.createElement("iframe");
-
-      iframe.title = item.titulo || "RTP1";
-      iframe.src = enderecoRender.toString();
-      iframe.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media";
-      iframe.allowFullscreen = true;
-      iframe.referrerPolicy = "strict-origin-when-cross-origin";
-      iframe.style.cssText =
-        "display:block;width:100%;height:100%;border:0;background:#000;";
-
-      area.appendChild(iframe);
-      player = iframe;
-
-      status.textContent = "Abrindo RTP1 pelo player Render...";
-
-      iframe.addEventListener("load",()=>{
-        if(geracao === geracaoPlayer){
-          status.textContent = "Player RTP1 carregado.";
-        }
-      });
-
-      iframe.addEventListener("error",()=>{
-        if(geracao === geracaoPlayer){
-          status.textContent = "Não foi possível carregar o player RTP1.";
-        }
-      });
-
-      return;
-    }
-
-    status.textContent = "Buscando transmissão atualizada: " + item.titulo + "...";
-
-
-    // Evita problemas com parâmetros de cache já existentes.
-    const urlConsulta = new URL(urlArquivo);
-    urlConsulta.searchParams.set("_", Date.now());
-
-    fetch(urlConsulta.toString(), {
-      cache: "no-store"
-    })
-    .then(resposta => {
-      if(!resposta.ok){
-        throw new Error("HTTP " + resposta.status);
-      }
-
-      return resposta.text();
-    })
-    .then(texto => {
-
-      if(geracao !== geracaoPlayer) return;
-
-      // Remove BOM e identifica o endereço dentro do arquivo.
-      const linhas = texto
-        .replace(/^\uFEFF/, "")
-        .split(/\r?\n/)
-        .map(linha => linha.trim())
-        .filter(linha => linha && !linha.startsWith("#"));
-
-      if(!linhas.length){
-        throw new Error("O arquivo não contém um endereço de transmissão.");
-      }
-
-      // Aceita diferentes servidores e sistemas de autenticação.
-      const linhaEndereco = linhas.find(linha =>
-        /^https?:\/\//i.test(linha) ||
-        !/^[a-z][a-z0-9+.-]*:/i.test(linha)
-      );
-
-      if(!linhaEndereco){
-        throw new Error("Não foi encontrado um endereço HLS válido.");
-      }
-
-      // Também aceita endereços relativos, se existirem.
-      const enderecoHLS = new URL(
-        linhaEndereco,
-        urlArquivo
-      );
-
-      if(!["http:", "https:"].includes(enderecoHLS.protocol)){
-        throw new Error("Protocolo de transmissão inválido.");
-      }
-
-      // Guarda a referência original do GitHub.
-      item.urlM3uRef = urlArquivo;
-
-      // Entrega ao player o endereço verdadeiro da transmissão.
-      item.url = enderecoHLS.toString();
-      item.tipo = "hls";
-
-      console.log("Arquivo GitHub:", urlArquivo);
-      console.log("Endereço HLS extraído:", item.url);
-
-      // Abre o player HLS normal.
-      criarPlayer();
-
-    })
-    .catch(erro => {
-
-      if(geracao !== geracaoPlayer) return;
-
-      console.error("Erro ao carregar arquivo M3U8:", erro);
-
-      status.textContent =
-        "Erro ao carregar " + item.titulo + ": " + erro.message;
-
-    });
-
-    return;
-  }
-
-  
-  // PLAYER EXTERNO UNIFICADO
-  // Twitch, Restream, NPHd, RDCanais,
-  // RedeCanais e demais páginas externas.
-
-  if(
-    item.tipo==="twitch" ||
-    item.tipo==="restream" ||
-    item.tipo==="frame" ||
-    item.tipo==="iframe"
-  ){
-
-    let url = String(item.url || "")
-      .trim()
-      .replace(/\\&/g,"&");
-
-    const urlOriginal = url;
-
-    try{
-
-      const endereco = new URL(url);
-
-      const host = endereco.hostname.toLowerCase();
-
-      // Configuração especial da Twitch.
-      if(item.tipo==="twitch"){
-
-        let canal = endereco.searchParams.get("channel");
-
-        // Também aceita URLs no formato twitch.tv/NOME-DO-CANAL.
-        if(!canal){
-          const partes = endereco.pathname.split("/").filter(Boolean);
-          canal = partes[0] || "";
-        }
-
-        if(!canal){
-          throw new Error("Não foi possível identificar o canal da Twitch.");
-        }
-
-        const twitchUrl = new URL("https://player.twitch.tv/");
-
-        twitchUrl.searchParams.set("channel",canal);
-        twitchUrl.searchParams.set("parent",location.hostname);
-        twitchUrl.searchParams.set("autoplay","true");
-        twitchUrl.searchParams.set("muted","false");
-        twitchUrl.searchParams.set("controls","true");
-
-        url = twitchUrl.toString();
-
-      }
-
-      // Configuração especial do RDCanais e RedeCanais.
-      else if(
-        /(^|\.)rdcanais\.org$/i.test(host) ||
-        /(^|\.)redecanais\.by$/i.test(host)
-      ){
-
-        // Mantém o áudio habilitado sem forçar autoplay.
-        endereco.searchParams.set("mute","0");
-        url = endereco.toString();
-
-      }
-
-      // Configuração especial do EmbedTV.
-      else if(
-        host === "embedtv.cc" ||
-        host.endsWith(".embedtv.cc")
-      ){
-
-        endereco.searchParams.set("autoplay","1");
-        url = endereco.toString();
-
-      }
-
-      // Restream e demais páginas externas usam o endereço original.
-      else{
-        url = endereco.toString();
-      }
-
-    }catch(erro){
-
-      status.textContent =
-        "Endereço externo inválido: " + erro.message;
-
-      console.error("Erro no player externo:",erro);
-
-      return;
-    }
-
-    criarIframeExterno(
-      item,
-      geracao,
-      url,
-      urlOriginal
-    );
-
-    return;
-  }
-
-
-  // Fluxos de rádio/áudio diretos (por exemplo, URLs /stream sem extensão).
-  if(item.tipo==="audio"){
-    const audioEl=document.createElement("audio");
-    audioEl.title=item.titulo;
-    audioEl.controls=true;
-    audioEl.autoplay=true;
-    audioEl.preload="none";
-    audioEl.style.cssText="display:block;width:100%;max-width:900px;margin:auto;position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);";
-    area.appendChild(audioEl);
-    player=audioEl;
-    audioEl.addEventListener("playing",()=>{status.textContent="Reproduzindo rádio: "+item.titulo;});
-    audioEl.addEventListener("error",()=>{
-      const e=audioEl.error;
-      console.error("Erro no áudio:",{code:e?.code,message:e?.message,url:item.url});
-      status.textContent="Não foi possível reproduzir esta rádio neste navegador. Verifique o formato do fluxo ou CORS.";
-    });
-    audioEl.src=item.url;
-    audioEl.play().catch(()=>{status.textContent="Rádio carregada. Pressione Play para iniciar.";});
-    return;
-  }
-
-  if(item.tipo==="hls"||/\.m3u8(?:$|[?#])/i.test(item.url)){
-    // HTTP usa o proxy HTTPS do Render; HTTPS segue direto para o player.
-    const urlReproducao = urlHLSParaReproducao(item.url);
-
-    const videoEl=document.createElement("video");
-    videoEl.title=item.titulo;
-    videoEl.controls=false;
-    videoEl.autoplay=true;
-    videoEl.playsInline=true;
-    videoEl.preload="auto";
-    videoEl.tabIndex=0;
-    videoEl.setAttribute("playsinline","");
-    videoEl.setAttribute("webkit-playsinline","");
-    // Controles próprios: evita o símbolo de pausa nativo preso na tela.
+// Leitura de playlists M3U8 hospedadas no GitHub.
+if(item.tipo==="m3u-ref"){
+const urlArquivo=item.urlM3uRef||item.url;
+let ehRTP1=false;
+try{ehRTP1=new URL(urlArquivo).pathname.toLowerCase().endsWith("/rtp1.m3u8");}catch(e){}
+if(ehRTP1){
+const enderecoRender=new URL("https://player-http-online.onrender.com/");
+enderecoRender.searchParams.set("url",urlArquivo);enderecoRender.searchParams.set("embed","1");
+const iframe=document.createElement("iframe");
+iframe.title=item.titulo||"RTP1";iframe.src=enderecoRender.toString();
+iframe.allow="autoplay; fullscreen; picture-in-picture; encrypted-media";iframe.allowFullscreen=true;
+iframe.referrerPolicy="strict-origin-when-cross-origin";
+iframe.style.cssText="display:block;width:100%;height:100%;border:0;background:#000;";
+area.appendChild(iframe);player=iframe;status.textContent="Abrindo RTP1 pelo player Render...";
+iframe.addEventListener("load",()=>{if(geracao===geracaoPlayer)status.textContent="Player RTP1 carregado.";});
+iframe.addEventListener("error",()=>{if(geracao===geracaoPlayer)status.textContent="Não foi possível carregar o player RTP1.";});
+return;
+}
+status.textContent="Buscando transmissão atualizada: "+item.titulo+"...";
+const urlConsulta=new URL(urlArquivo);urlConsulta.searchParams.set("_",Date.now());
+fetch(urlConsulta.toString(),{cache:"no-store"}).then(resposta=>{
+if(!resposta.ok)throw new Error("HTTP "+resposta.status);
+return resposta.text();
+}).then(texto=>{
+if(geracao!==geracaoPlayer)return;
+const linhas=texto.replace(/^\uFEFF/,"").split(/\r?\n/).map(linha=>linha.trim()).filter(linha=>linha&&!linha.startsWith("#"));
+if(!linhas.length)throw new Error("O arquivo não contém um endereço de transmissão.");
+const linhaEndereco=linhas.find(linha=>/^https?:\/\//i.test(linha)||!/^[a-z][a-z0-9+.-]*:/i.test(linha));
+if(!linhaEndereco)throw new Error("Não foi encontrado um endereço HLS válido.");
+const enderecoHLS=new URL(linhaEndereco,urlArquivo);
+if(!["http:","https:"].includes(enderecoHLS.protocol))throw new Error("Protocolo de transmissão inválido.");
+item.urlM3uRef=urlArquivo;item.url=enderecoHLS.toString();item.tipo="hls";
+console.log("Arquivo GitHub:",urlArquivo);console.log("Endereço HLS extraído:",item.url);
+criarPlayer();
+}).catch(erro=>{
+if(geracao!==geracaoPlayer)return;
+console.error("Erro ao carregar arquivo M3U8:",erro);
+status.textContent="Erro ao carregar "+item.titulo+": "+erro.message;
+});
+return;
+}
+
+// Players externos: Twitch, Restream, NPHd, RDCanais, RedeCanais e outros.
+if(["twitch","restream","frame","iframe"].includes(item.tipo)){
+let url=String(item.url||"").trim().replace(/\\&/g,"&");
+const urlOriginal=url;
+try{
+const endereco=new URL(url);const host=endereco.hostname.toLowerCase();
+if(item.tipo==="twitch"){
+let canal=endereco.searchParams.get("channel");
+if(!canal){const partes=endereco.pathname.split("/").filter(Boolean);canal=partes[0]||"";}
+if(!canal)throw new Error("Não foi possível identificar o canal da Twitch.");
+const twitchUrl=new URL("https://player.twitch.tv/");
+twitchUrl.searchParams.set("channel",canal);twitchUrl.searchParams.set("parent",location.hostname);
+twitchUrl.searchParams.set("autoplay","true");twitchUrl.searchParams.set("muted","false");twitchUrl.searchParams.set("controls","true");
+url=twitchUrl.toString();
+}else if(/(^|\.)rdcanais\.org$/i.test(host)||/(^|\.)redecanais\.by$/i.test(host)){
+endereco.searchParams.set("mute","0");url=endereco.toString();
+}else if(host==="embedtv.cc"||host.endsWith(".embedtv.cc")){
+endereco.searchParams.set("autoplay","1");url=endereco.toString();
+}else{url=endereco.toString();}
+}catch(erro){
+status.textContent="Endereço externo inválido: "+erro.message;
+console.error("Erro no player externo:",erro);return;
+}
+criarIframeExterno(item,geracao,url,urlOriginal);return;
+}
+
+// Fluxos diretos de rádio/áudio.
+if(item.tipo==="audio"){
+const audioEl=document.createElement("audio");
+audioEl.title=item.titulo;audioEl.controls=true;audioEl.autoplay=true;audioEl.preload="none";
+audioEl.style.cssText="display:block;width:100%;max-width:900px;margin:auto;position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);";
+area.appendChild(audioEl);player=audioEl;
+audioEl.addEventListener("playing",()=>{status.textContent="Reproduzindo rádio: "+item.titulo;});
+audioEl.addEventListener("error",()=>{
+const e=audioEl.error;console.error("Erro no áudio:",{code:e?.code,message:e?.message,url:item.url});
+status.textContent="Não foi possível reproduzir esta rádio neste navegador. Verifique o formato do fluxo ou CORS.";
+});
+audioEl.src=item.url;audioEl.play().catch(()=>{status.textContent="Rádio carregada. Pressione Play para iniciar.";});
+return;
+}
+
+// Reprodução HLS/M3U8.
+if(item.tipo==="hls"||/\.m3u8(?:$|[?#])/i.test(item.url)){
+const urlReproducao=urlHLSParaReproducao(item.url);
+const videoEl=document.createElement("video");
+videoEl.title=item.titulo;videoEl.controls=false;videoEl.autoplay=true;videoEl.playsInline=true;videoEl.preload="auto";videoEl.tabIndex=0;
+videoEl.setAttribute("playsinline","");videoEl.setAttribute("webkit-playsinline","");
 videoEl.addEventListener("click",()=>{
-  if(videoEl.paused){
-    videoEl.play().catch(e=>console.warn("Não foi possível iniciar:",e));
-  }else{
-    videoEl.pause();
-  }
+if(videoEl.paused)videoEl.play().catch(e=>console.warn("Não foi possível iniciar:",e));else videoEl.pause();
 });
-
 videoEl.addEventListener("keydown",e=>{
-  if(e.key==="Enter"||e.key===" "){
-    e.preventDefault();
-    if(videoEl.paused){
-      videoEl.play().catch(err=>console.warn(err));
-    }else{
-      videoEl.pause();
-    }
-  }
+if(e.key==="Enter"||e.key===" "){e.preventDefault();if(videoEl.paused)videoEl.play().catch(err=>console.warn(err));else videoEl.pause();}
 });
-    videoEl.style.cssText="display:block;width:100%;height:100%;object-fit:contain;background:#000;";
+videoEl.style.cssText="display:block;width:100%;height:100%;object-fit:contain;background:#000;";
+area.appendChild(videoEl);player=videoEl;
+videoEl.addEventListener("playing",()=>{if(geracao===geracaoPlayer)status.textContent="Reproduzindo transmissão: "+item.titulo;});
+videoEl.addEventListener("waiting",()=>{if(geracao===geracaoPlayer)status.textContent="Aguardando dados da transmissão…";});
+videoEl.addEventListener("stalled",()=>{if(geracao===geracaoPlayer)status.textContent="Conexão instável. Aguardando transmissão…";});
+videoEl.addEventListener("error",()=>{
+if(geracao!==geracaoPlayer)return;
+const e=videoEl.error;console.error("Erro do elemento de vídeo:",{code:e?.code,message:e?.message,url:item.url});
+if(e)status.textContent="O navegador não conseguiu decodificar o vídeo (código "+e.code+").";
+});
+if(window.Hls&&Hls.isSupported()){
+const hls=new Hls({
+enableWorker:true,lowLatencyMode:true,liveSyncDurationCount:3,liveMaxLatencyDurationCount:10,liveDurationInfinity:true,highBufferWatchdogPeriod:2,
+backBufferLength:60,maxBufferLength:30,maxMaxBufferLength:60,startFragPrefetch:true,
+manifestLoadingTimeOut:10000,manifestLoadingMaxRetry:4,manifestLoadingRetryDelay:1000,manifestLoadingMaxRetryTimeout:10000,
+levelLoadingTimeOut:10000,levelLoadingMaxRetry:4,levelLoadingRetryDelay:1000,
+fragLoadingTimeOut:20000,fragLoadingMaxRetry:6,fragLoadingRetryDelay:1000,fragLoadingMaxRetryTimeout:12000
+});
+hlsInstance=hls;let recuperacoesRede=0;let recuperacoesMidia=0;let encerrado=false;
+hls.on(Hls.Events.MANIFEST_PARSED,()=>{
+if(geracao!==geracaoPlayer)return;
+status.textContent="Lista HLS carregada. Iniciando transmissão…";
+videoEl.play().catch(erro=>{console.warn("Reprodução automática bloqueada:",erro);status.textContent="Transmissão carregada. Pressione Play nos controles do vídeo.";});
+});
+hls.on(Hls.Events.ERROR,(_event,data)=>{
+if(geracao!==geracaoPlayer||encerrado)return;
+console.error("Diagnóstico HLS:",{tipo:data.type,detalhe:data.details,fatal:data.fatal,statusHTTP:data.response?.code,url:data.response?.url,erro:data.error});
+if(!data.fatal)return;
+registrarFalha(item,"M3U8/HLS",data.details||data.error?.message||"Erro HLS fatal",data.response?.code||data.details||"");
+if(data.type===Hls.ErrorTypes.NETWORK_ERROR&&recuperacoesRede<3){
+recuperacoesRede++;status.textContent="Falha temporária de rede. Tentando reconectar ("+recuperacoesRede+"/3)…";
+setTimeout(()=>{if(geracao===geracaoPlayer&&hlsInstance===hls)hls.startLoad();},1500*recuperacoesRede);return;
+}
+if(data.type===Hls.ErrorTypes.MEDIA_ERROR&&recuperacoesMidia<2){
+recuperacoesMidia++;status.textContent="Recuperando o decodificador de vídeo…";hls.recoverMediaError();return;
+}
+encerrado=true;status.textContent="Não foi possível reproduzir este M3U8 neste navegador. Consulte o diagnóstico no console (F12).";
+try{hls.destroy();}catch(e){}if(hlsInstance===hls)hlsInstance=null;
+});
+hls.loadSource(urlReproducao);hls.attachMedia(videoEl);
+}else if(videoEl.canPlayType("application/vnd.apple.mpegurl")||videoEl.canPlayType("application/x-mpegURL")){
+videoEl.src=urlReproducao;
+videoEl.addEventListener("loadedmetadata",()=>{
+if(geracao!==geracaoPlayer)return;
+videoEl.play().catch(erro=>{console.warn("Autoplay HLS nativo bloqueado:",erro);status.textContent="Transmissão carregada. Pressione Play para iniciar.";});
+},{once:true});
+}else{status.textContent="Este navegador não oferece suporte à reprodução HLS.";}
+return;
+}
 
-    area.appendChild(videoEl);
-    player=videoEl;
-
-    videoEl.addEventListener("playing",()=>{
-      if(geracao===geracaoPlayer)status.textContent="Reproduzindo transmissão: "+item.titulo;
-    });
-    videoEl.addEventListener("waiting",()=>{
-      if(geracao===geracaoPlayer)status.textContent="Aguardando dados da transmissão…";
-    });
-    videoEl.addEventListener("stalled",()=>{
-      if(geracao===geracaoPlayer)status.textContent="Conexão instável. Aguardando transmissão…";
-    });
-    videoEl.addEventListener("error",()=>{
-      if(geracao!==geracaoPlayer)return;
-      const e=videoEl.error;
-      console.error("Erro do elemento de vídeo:",{code:e?.code,message:e?.message,url:item.url});
-      if(e)status.textContent="O navegador não conseguiu decodificar o vídeo (código "+e.code+").";
-    });
-
-    // HLS.js para navegadores sem HLS nativo.
-    if(window.Hls&&Hls.isSupported()){
-      const hls=new Hls({
-        // Configuração baseada no player de referência m3u8-player.org.
-        enableWorker:true,
-        lowLatencyMode:true,
-        liveSyncDurationCount:3,
-        liveMaxLatencyDurationCount:10,
-        liveDurationInfinity:true,
-        highBufferWatchdogPeriod:2,
-
-        // Mantém limites de buffer para evitar consumo excessivo de memória.
-        backBufferLength:60,
-        maxBufferLength:30,
-        maxMaxBufferLength:60,
-        startFragPrefetch:true,
-
-        // Tentativas e tempos de espera para playlist, níveis e segmentos.
-        manifestLoadingTimeOut:10000,
-        manifestLoadingMaxRetry:4,
-        manifestLoadingRetryDelay:1000,
-        manifestLoadingMaxRetryTimeout:10000,
-
-        levelLoadingTimeOut:10000,
-        levelLoadingMaxRetry:4,
-        levelLoadingRetryDelay:1000,
-
-        fragLoadingTimeOut:20000,
-        fragLoadingMaxRetry:6,
-        fragLoadingRetryDelay:1000,
-        fragLoadingMaxRetryTimeout:12000
-      });
-      hlsInstance=hls;
-      let recuperacoesRede=0;
-      let recuperacoesMidia=0;
-      let encerrado=false;
-
-      hls.on(Hls.Events.MANIFEST_PARSED,()=>{
-        if(geracao!==geracaoPlayer)return;
-        status.textContent="Lista HLS carregada. Iniciando transmissão…";
-        videoEl.play().catch(erro=>{
-          console.warn("Reprodução automática bloqueada:",erro);
-          status.textContent="Transmissão carregada. Pressione Play nos controles do vídeo.";
-        });
-      });
-
-      hls.on(Hls.Events.ERROR,(_event,data)=>{
-        if(geracao!==geracaoPlayer||encerrado)return;
-        console.error("Diagnóstico HLS:",{
-          tipo:data.type,
-          detalhe:data.details,
-          fatal:data.fatal,
-          statusHTTP:data.response?.code,
-          url:data.response?.url,
-          erro:data.error
-        });
-        if(!data.fatal)return;
-
-        registrarFalha(item,"M3U8/HLS",data.details||data.error?.message||"Erro HLS fatal",data.response?.code||data.details||"");
-
-        if(data.type===Hls.ErrorTypes.NETWORK_ERROR&&recuperacoesRede<3){
-          recuperacoesRede++;
-          status.textContent="Falha temporária de rede. Tentando reconectar ("+recuperacoesRede+"/3)…";
-          setTimeout(()=>{
-            if(geracao===geracaoPlayer&&hlsInstance===hls)hls.startLoad();
-          },1500*recuperacoesRede);
-          return;
-        }
-        if(data.type===Hls.ErrorTypes.MEDIA_ERROR&&recuperacoesMidia<2){
-          recuperacoesMidia++;
-          status.textContent="Recuperando o decodificador de vídeo…";
-          hls.recoverMediaError();
-          return;
-        }
-
-        encerrado=true;
-        status.textContent="Não foi possível reproduzir este M3U8 neste navegador. Consulte o diagnóstico no console (F12).";
-        try{hls.destroy();}catch(e){}
-        if(hlsInstance===hls)hlsInstance=null;
-      });
-
-      hls.loadSource(urlReproducao);
-      hls.attachMedia(videoEl);
-    }else if(videoEl.canPlayType("application/vnd.apple.mpegurl")||videoEl.canPlayType("application/x-mpegURL")){
-      // Safari e dispositivos com suporte HLS nativo.
-      videoEl.src=urlReproducao;
-      // Aguarda os metadados antes de iniciar, como no player de referência.
-      videoEl.addEventListener("loadedmetadata",()=>{
-        if(geracao!==geracaoPlayer)return;
-        videoEl.play().catch(erro=>{
-          console.warn("Autoplay HLS nativo bloqueado:",erro);
-          status.textContent="Transmissão carregada. Pressione Play para iniciar.";
-        });
-      },{once:true});
-    }else{
-      status.textContent="Este navegador não oferece suporte à reprodução HLS.";
-    }
-    return;
-  }
-
-  const container=document.createElement("div");container.id="youtube-player-container-"+geracao;
-  container.style.cssText="width:100%;height:100%;background:#000;";area.appendChild(container);
-  status.textContent="Carregando player do YouTube…";
-  carregarYouTubeAPI().then(()=>{
-    if(geracao!==geracaoPlayer||!area.contains(container))return;
-    ytPlayerApi=new YT.Player(container.id,{
-      width:"100%",height:"100%",videoId:item.id,
-      playerVars:{
-        autoplay:1,
-        playsinline:1,
-        rel:0,
-        enablejsapi:1,
-        origin:location.origin,
-        // Não carregar legendas automaticamente
-        cc_load_policy:0,
-        // Evita selecionar uma faixa de legenda automaticamente
-        cc_lang_pref:""
-      },
-      events:{
-        onReady:event=>{
-          status.textContent="Player do YouTube carregado.";
-          // Tenta desativar completamente o módulo de legendas
-          try{
-            event.target.unloadModule("captions");
-          }catch(e){}
-      // Repete a tentativa após o YouTube terminar de inicializar
-    setTimeout(()=>{
-      try{
-        event.target.unloadModule("captions");
-      }catch(e){}
-    },500);
-  setTimeout(()=>{
-    try{
-      event.target.unloadModule("captions");
-    }catch(e){}
-  },1500);
-  event.target.playVideo();
+// Player incorporado do YouTube.
+const container=document.createElement("div");container.id="youtube-player-container-"+geracao;
+container.style.cssText="width:100%;height:100%;background:#000;";area.appendChild(container);
+status.textContent="Carregando player do YouTube…";
+carregarYouTubeAPI().then(()=>{
+if(geracao!==geracaoPlayer||!area.contains(container))return;
+ytPlayerApi=new YT.Player(container.id,{
+width:"100%",height:"100%",videoId:item.id,
+playerVars:{autoplay:1,playsinline:1,rel:0,enablejsapi:1,origin:location.origin,cc_load_policy:0,cc_lang_pref:""},
+events:{
+onReady:event=>{
+status.textContent="Player do YouTube carregado.";
+try{event.target.unloadModule("captions");}catch(e){}
+setTimeout(()=>{try{event.target.unloadModule("captions");}catch(e){}},500);
+setTimeout(()=>{try{event.target.unloadModule("captions");}catch(e){}},1500);
+event.target.playVideo();
 },
-        onStateChange:event=>{
-          if(event.data===YT.PlayerState.PLAYING){
-            status.textContent="Reproduzindo: "+item.titulo;
-
-            // Reforça a desativação das legendas depois
-            // que o vídeo realmente começou.
-            try{
-              event.target.unloadModule("captions");
-            }catch(e){}
-
-            setTimeout(()=>{
-              try{
-                event.target.unloadModule("captions");
-              }catch(e){}
-            },300);
-          }
-
-          // Avança apenas quando termina um vídeo gravado do YouTube.
-          // A função ignora transmissões ao vivo e outros tipos de conteúdo.
-          if(event.data===YT.PlayerState.ENDED){
-            avancarParaProximoGravado(item,geracao);
-          }
-        },
-        onError:event=>{
-          const mensagens={2:"Parâmetro ou ID de vídeo inválido",5:"Erro no player HTML5 do YouTube",100:"Vídeo removido, privado ou não encontrado",101:"Vídeo não permite reprodução incorporada",150:"Vídeo não permite reprodução incorporada",153:"Erro de identificação do player ou Referer"};
-          status.textContent="Falha no canal: "+item.titulo+". Código "+event.data;
-          registrarFalha(item,"YouTube",mensagens[event.data]||"Erro informado pelo player do YouTube",event.data);
-        }
-      }
-    });
-    player=ytPlayerApi;
-  }).catch(erro=>{
-    if(geracao!==geracaoPlayer)return;
-    status.textContent="Não foi possível carregar o player do YouTube.";
-    registrarFalha(item,"YouTube",erro.message||"Falha ao carregar a API do YouTube","API");
-  });
+onStateChange:event=>{
+if(event.data===YT.PlayerState.PLAYING){
+status.textContent="Reproduzindo: "+item.titulo;
+try{event.target.unloadModule("captions");}catch(e){}
+setTimeout(()=>{try{event.target.unloadModule("captions");}catch(e){}},300);
+}
+if(event.data===YT.PlayerState.ENDED)avancarParaProximoGravado(item,geracao);
+},
+onError:event=>{
+const mensagens={2:"Parâmetro ou ID de vídeo inválido",5:"Erro no player HTML5 do YouTube",100:"Vídeo removido, privado ou não encontrado",101:"Vídeo não permite reprodução incorporada",150:"Vídeo não permite reprodução incorporada",153:"Erro de identificação do player ou Referer"};
+status.textContent="Falha no canal: "+item.titulo+". Código "+event.data;
+registrarFalha(item,"YouTube",mensagens[event.data]||"Erro informado pelo player do YouTube",event.data);
+}
+}
+});
+player=ytPlayerApi;
+}).catch(erro=>{
+if(geracao!==geracaoPlayer)return;
+status.textContent="Não foi possível carregar o player do YouTube.";
+registrarFalha(item,"YouTube",erro.message||"Falha ao carregar a API do YouTube","API");
+});
 }
 
-async function carregarLista(login) {
-  try {
-    loginAtual = login;
-
-    // Consulta os nomes das abas da planilha.
-    const resposta = await chamarControleSessao("abas", login);
-
-    if (!resposta || !resposta.ok || !Array.isArray(resposta.abas)) {
-      throw new Error(resposta?.message || "Não foi possível consultar as abas.");
-    }
-
-    const abas = resposta.abas;
-
-    if (!abas.length) {
-      throw new Error("Nenhuma aba encontrada na planilha.");
-    }
-
-    // Mantém a opção Pesquisa e acrescenta todas as abas.
-    menuA1.replaceChildren();
-
-    const opcaoPesquisa = document.createElement("option");
-    opcaoPesquisa.value = "Pesquisa";
-    opcaoPesquisa.textContent = "Pesquisa";
-    menuA1.appendChild(opcaoPesquisa);
-
-    abas.forEach(aba => {
-      const opcao = document.createElement("option");
-      opcao.value = aba;
-      opcao.textContent = aba;
-      menuA1.appendChild(opcao);
-    });
-
-    // Abre inicialmente a primeira aba da planilha.
-    menuA1.value = abas[0];
-
-    const carregou = await carregarAba(login, abas[0]);
-
-    return carregou;
-
-  } catch (erro) {
-    console.error("ERRO AO CARREGAR PLANILHA:", erro);
-    erroLogin.textContent = "Erro na planilha: " + erro.message;
-    return false;
-  }
+async function carregarLista(login){
+try{
+loginAtual=login;
+const resposta=await chamarControleSessao("abas",login);
+if(!resposta||!resposta.ok||!Array.isArray(resposta.abas))throw new Error(resposta?.message||"Não foi possível consultar as abas.");
+const abas=resposta.abas;
+if(!abas.length)throw new Error("Nenhuma aba encontrada na planilha.");
+menuA1.replaceChildren();
+const opcaoPesquisa=document.createElement("option");opcaoPesquisa.value="Pesquisa";opcaoPesquisa.textContent="Pesquisa";menuA1.appendChild(opcaoPesquisa);
+abas.forEach(aba=>{const opcao=document.createElement("option");opcao.value=aba;opcao.textContent=aba;menuA1.appendChild(opcao);});
+menuA1.value=abas[0];
+const carregou=await carregarAba(login,abas[0]);
+return carregou;
+}catch(erro){
+console.error("ERRO AO CARREGAR PLANILHA:",erro);
+erroLogin.textContent="Erro na planilha: "+erro.message;
+return false;
+}
 }
 
-
-async function carregarAba(login, nomeAba) {
-  const numeroCarregamento = ++carregamentoAba;
-
-  try {
-    status.textContent = "Carregando aba: " + nomeAba + "...";
-
-    // Solicita somente os registros da aba selecionada.
-    const resposta = await chamarControleSessao(
-      "dados",
-      login,
-      { aba: nomeAba }
-    );
-
-    // Ignora respostas antigas caso o usuário tenha trocado de aba.
-    if (
-      numeroCarregamento !== carregamentoAba ||
-      menuA1.value !== nomeAba
-    ) {
-      return true;
-    }
-
-    if (!resposta || !resposta.ok || !Array.isArray(resposta.registros)) {
-      throw new Error(resposta?.message || "Não foi possível carregar esta aba.");
-    }
-
-    const registros = resposta.registros;
-
-    todosVideos = registros.map((registro, indice) => {
-      const tema = nomeAba;
-      const categoria = String(registro.categoria || "").trim();
-      const classificacao = String(registro.classificacao || "").trim();
-      const titulo = String(registro.nome || "").trim();
-      const url = String(registro.url || "").trim();
-
-      if (!url) return null;
-
-      const id = extrairId(url);
-      let tipo = "desconhecido";
-
-      // O link do player GitHub Pages leva a URL M3U8 dentro do fragmento (#).
-      // Ele deve abrir como iframe, sem passar pela leitura de arquivo M3U8.
-      let ehPlayerEdifesf = false;
-      try {
-        const endereco = new URL(url);
-        ehPlayerEdifesf =
-          endereco.hostname.toLowerCase() === "edifesf1.github.io" &&
-          /^\/s\/?$/i.test(endereco.pathname);
-      } catch(e) {}
-
-      if (ehPlayerEdifesf) {
-        tipo = "iframe";
-      } else if (/raw\.githubusercontent\.com\/edifesf1\/r\/main\/linksm3u8\/[^/?#]+\.m3u8(?:$|[?#])/i.test(url)) {
-  tipo = "m3u-ref";
-}else if (/\.m3u8(?:$|[?#])/i.test(url)) {
-        tipo = "hls";
-      } else if (id) {
-        tipo = "youtube";
-      } else if (/^https?:\/\/player\.twitch\.tv\//i.test(url)) {
-        tipo = "twitch";
-      } else if (/^https?:\/\/player\.restream\.io\//i.test(url)) {
-        tipo = "restream";
-      } else if (extrairHandleCanal(url)) {
-        tipo = "youtube-channel";
-      } else if (
-        /^https?:\/\/(?:www\.)?nphd\.online\//i.test(url)
-      ) {
-        tipo = "frame";
-      } else if (/^https?:\/\//i.test(url) &&
-        (/(?:\.mp3|\.aac|\.m4a|\.ogg|\.opus|\.wav|\.flac|\.m3u|\.pls)(?:$|[?#])/i.test(url) ||
-        /\/stream(?:\/|$|[?#])/i.test(new URL(url).pathname + new URL(url).search))) {
-        tipo = "audio";
-      } else if (/^https?:\/\//i.test(url)) {
-        tipo = "iframe";
-      }
-
-      return {
-        tema,
-        categoria,
-        classificacao,
-        titulo: titulo || "Vídeo " + (indice + 1),
-        id: id || null,
-        url,
-        tipo,
-        handle: tipo === "youtube-channel" ? extrairHandleCanal(url) : null
-      };
-    }).filter(Boolean);
-
-    if (numeroCarregamento !== carregamentoAba) {
-      return true;
-    }
-
-// Atualiza os filtros usando somente os dados desta aba.
+async function carregarAba(login,nomeAba){
+const numeroCarregamento=++carregamentoAba;
+try{
+status.textContent="Carregando aba: "+nomeAba+"...";
+const resposta=await chamarControleSessao("dados",login,{aba:nomeAba});
+if(numeroCarregamento!==carregamentoAba||menuA1.value!==nomeAba)return true;
+if(!resposta||!resposta.ok||!Array.isArray(resposta.registros))throw new Error(resposta?.message||"Não foi possível carregar esta aba.");
+const registros=resposta.registros;
+todosVideos=registros.map((registro,indice)=>{
+const tema=nomeAba;
+const categoria=String(registro.categoria||"").trim();
+const classificacao=String(registro.classificacao||"").trim();
+const titulo=String(registro.nome||"").trim();
+const url=String(registro.url||"").trim();
+if(!url)return null;
+const id=extrairId(url);
+let tipo="desconhecido";
+let ehPlayerEdifesf=false;
+try{
+const endereco=new URL(url);
+ehPlayerEdifesf=endereco.hostname.toLowerCase()==="edifesf1.github.io"&&/^\/s\/?$/i.test(endereco.pathname);
+}catch(e){}
+if(ehPlayerEdifesf){tipo="iframe";}
+else if(/raw\.githubusercontent\.com\/edifesf1\/r\/main\/linksm3u8\/[^/?#]+\.m3u8(?:$|[?#])/i.test(url)){tipo="m3u-ref";}
+else if(/\.m3u8(?:$|[?#])/i.test(url)){tipo="hls";}
+else if(id){tipo="youtube";}
+else if(/^https?:\/\/player\.twitch\.tv\//i.test(url)){tipo="twitch";}
+else if(/^https?:\/\/player\.restream\.io\//i.test(url)){tipo="restream";}
+else if(extrairHandleCanal(url)){tipo="youtube-channel";}
+else if(/^https?:\/\/(?:www\.)?nphd\.online\//i.test(url)){tipo="frame";}
+else if(/^https?:\/\//i.test(url)&&(/(?:\.mp3|\.aac|\.m4a|\.ogg|\.opus|\.wav|\.flac|\.m3u|\.pls)(?:$|[?#])/i.test(url)||/\/stream(?:\/|$|[?#])/i.test(new URL(url).pathname+" "+new URL(url).search))){tipo="audio";}
+else if(/^https?:\/\//i.test(url)){tipo="iframe";}
+return{tema,categoria,classificacao,titulo:titulo||"Vídeo "+(indice+1),id:id||null,url,tipo,handle:tipo==="youtube-channel"?extrairHandleCanal(url):null};
+}).filter(Boolean);
+if(numeroCarregamento!==carregamentoAba)return true;
 limparAbaixo(1);
 ativarPesquisa(false);
-
-// Preenche e mostra o menu B2 com as categorias da aba.
-preencherSelect(
-  menuB2,
-  todosVideos.map(video => video.categoria)
-);
-
-// Mostra B2 somente quando existem categorias.
-mostrarGrupo(
-  "B2",
-  todosVideos.some(video => video.categoria)
-);
-
-// C3 e D4 continuam escondidos até o usuário escolher uma categoria.
-mostrarGrupo("C3", false);
-mostrarGrupo("D4", false);
-
+preencherSelect(menuB2,todosVideos.map(video=>video.categoria));
+mostrarGrupo("B2",todosVideos.some(video=>video.categoria));
+mostrarGrupo("C3",false);mostrarGrupo("D4",false);
 aplicarFiltros();
-    console.log(
-      "Aba carregada:",
-      nomeAba,
-      "| Registros:",
-      todosVideos.length
-    );
-
-    status.textContent = todosVideos.length
-      ? todosVideos.length + " conteúdos carregados."
-      : "Esta aba ainda não possui conteúdos.";
-
-    return true;
-
-  } catch (erro) {
-    if (numeroCarregamento === carregamentoAba) {
-      console.error("ERRO AO CARREGAR ABA:", erro);
-      status.textContent = "Erro ao carregar " + nomeAba + ": " + erro.message;
-    }
-
-    return false;
-  }
+console.log("Aba carregada:",nomeAba,"| Registros:",todosVideos.length);
+status.textContent=todosVideos.length?todosVideos.length+" conteúdos carregados.":"Esta aba ainda não possui conteúdos.";
+return true;
+}catch(erro){
+if(numeroCarregamento===carregamentoAba){
+console.error("ERRO AO CARREGAR ABA:",erro);
+status.textContent="Erro ao carregar "+nomeAba+": "+erro.message;
+}
+return false;
+}
 }
 
-  
 inicializarAcesso();
 </script>
 </body>
