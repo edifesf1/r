@@ -466,6 +466,33 @@ const inicial=document.createElement("option");inicial.value="";inicial.textCont
 [...new Set(valores.filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR")).forEach(valor=>{const option=document.createElement("option");option.value=valor;option.textContent=valor;select.appendChild(option);});
 select.value="";
 }
+
+// NOVA FUNÇÃO
+const VALOR_TODOS = "__TODOS__";
+
+function preencherSelectComTodos(select,valores){
+    select.replaceChildren();
+
+    const inicial=document.createElement("option");
+    inicial.value=VALOR_TODOS;
+    inicial.textContent="Todos";
+    select.appendChild(inicial);
+
+    [...new Set(valores.filter(Boolean))]
+    .sort((a,b)=>a.localeCompare(b,"pt-BR"))
+    .forEach(valor=>{
+        const option=document.createElement("option");
+        option.value=valor;
+        option.textContent=valor;
+        select.appendChild(option);
+    });
+
+    select.value=VALOR_TODOS;
+}
+
+function mostrarGrupo(nome,mostrar){
+    grupos[nome].hidden=!mostrar;
+}
 function mostrarGrupo(nome,mostrar){grupos[nome].hidden=!mostrar;}
 function limparAbaixo(nivel){
 if(nivel<=1){menuB2.value="";mostrarGrupo("B2",false);}
@@ -473,41 +500,112 @@ if(nivel<=2){menuC3.value="";mostrarGrupo("C3",false);}
 if(nivel<=3){menuD4.value="";mostrarGrupo("D4",false);}
 }
 
+
 function aplicarFiltros(){
-const tema=menuA1.value;
-const categoria=menuB2.value;
-const classificacao=menuC3.value;
-videos=todosVideos.filter(v=>(!tema||v.tema===tema)&&(!categoria||v.categoria===categoria)&&(!classificacao||v.classificacao===classificacao));
-if(!modoPesquisa&&tema&&categoria&&classificacao){
-const episodioAnterior=menuD4.value;
-preencherSelect(menuD4,videos.map(v=>v.titulo));
-if(episodioAnterior&&videos.some(v=>v.titulo===episodioAnterior))menuD4.value=episodioAnterior;
-mostrarGrupo("D4",videos.length>0);
-}
-const episodio=menuD4.value;
-lista.replaceChildren();
-const area=document.getElementById("player");
-if(hlsInstance){try{hlsInstance.destroy();}catch(e){}hlsInstance=null;}
-if(ytPlayerApi){try{ytPlayerApi.destroy();}catch(e){}ytPlayerApi=null;}
-area.replaceChildren();player=null;
-if(!videos.length){
-atualizarBotoesNavegacao();
-status.textContent=tema?"Nenhum vídeo nesta seleção.":"Selecione os menus acima.";
-return;
-}
-videos.forEach((video,index)=>{
-const botao=document.createElement("button");
-botao.textContent=`${index+1}. ${video.titulo}`;
-botao.addEventListener("click",()=>{selecionado=index;criarPlayer();});
-lista.appendChild(botao);
-});
-selecionado=episodio?videos.findIndex(v=>v.titulo===episodio):0;
-if(selecionado<0)selecionado=0;
-atualizarBotoesNavegacao();
-status.textContent=`${videos.length} vídeo(s).`;
-criarPlayer();
+
+    const tema = menuA1.value;
+    const categoria = menuB2.value;
+    const classificacao = menuC3.value;
+
+    videos = todosVideos.filter(video => {
+
+        const mesmoTema =
+            !tema || video.tema === tema;
+
+        const mesmaCategoria =
+            !categoria ||
+            categoria === VALOR_TODOS ||
+            video.categoria === categoria;
+
+        const mesmaClassificacao =
+            !categoria ||
+            categoria === VALOR_TODOS ||
+            !classificacao ||
+            classificacao === VALOR_TODOS ||
+            video.classificacao === classificacao;
+
+        return mesmoTema && mesmaCategoria && mesmaClassificacao;
+    });
+
+    // Atualiza o menu de episódios
+    const episodioAnterior = menuD4.value;
+
+    preencherSelect(
+        menuD4,
+        videos.map(video => video.titulo)
+    );
+
+    if (
+        episodioAnterior &&
+        videos.some(video => video.titulo === episodioAnterior)
+    ){
+        menuD4.value = episodioAnterior;
+    }
+
+    mostrarGrupo("D4", videos.length > 0);
+
+    // Atualiza a lista de vídeos
+    const episodio = menuD4.value;
+
+    lista.replaceChildren();
+
+    const area = document.getElementById("player");
+
+    if(hlsInstance){
+        try{
+            hlsInstance.destroy();
+        }catch(e){}
+        hlsInstance = null;
+    }
+
+    if(ytPlayerApi){
+        try{
+            ytPlayerApi.destroy();
+        }catch(e){}
+        ytPlayerApi = null;
+    }
+
+    area.replaceChildren();
+    player = null;
+
+    if(!videos.length){
+        atualizarBotoesNavegacao();
+        status.textContent = tema
+            ? "Nenhum vídeo nesta seleção."
+            : "Selecione os menus acima.";
+        return;
+    }
+
+    videos.forEach((video,index)=>{
+
+        const botao = document.createElement("button");
+
+        botao.textContent = `${index+1}. ${video.titulo}`;
+
+        botao.addEventListener("click",()=>{
+            selecionado = index;
+            criarPlayer();
+        });
+
+        lista.appendChild(botao);
+    });
+
+    selecionado = episodio
+        ? videos.findIndex(video => video.titulo === episodio)
+        : 0;
+
+    if(selecionado < 0){
+        selecionado = 0;
+    }
+
+    atualizarBotoesNavegacao();
+
+    status.textContent = `${videos.length} vídeo(s).`;
+
+    criarPlayer();
 }
 
+ 
 menuA1.addEventListener("change",async()=>{
 limparAbaixo(1);
 const tema=menuA1.value;
@@ -519,23 +617,76 @@ ativarPesquisa(false);
 await carregarAba(loginAtual,tema);
 });
 
+
 menuB2.addEventListener("change",()=>{
-limparAbaixo(2);
-const tema=menuA1.value,categoria=menuB2.value;
-if(tema&&categoria){preencherSelect(menuC3,todosVideos.filter(v=>v.tema===tema&&v.categoria===categoria).map(v=>v.classificacao));mostrarGrupo("C3",true);}
-aplicarFiltros();
+
+    limparAbaixo(2);
+
+    const tema = menuA1.value;
+    const categoria = menuB2.value;
+
+    if(!categoria){
+        aplicarFiltros();
+        return;
+    }
+
+    // Se escolher TODOS, mostra todos os vídeos
+    // e esconde o menu de classificação.
+    if(categoria === VALOR_TODOS){
+
+        menuC3.value = VALOR_TODOS;
+        mostrarGrupo("C3",false);
+
+    }else{
+
+        // Se escolher uma categoria específica,
+        // carrega as classificações disponíveis.
+        preencherSelectComTodos(
+            menuC3,
+            todosVideos
+                .filter(video =>
+                    video.tema === tema &&
+                    video.categoria === categoria
+                )
+                .map(video => video.classificacao)
+        );
+
+        mostrarGrupo("C3",true);
+    }
+
+    aplicarFiltros();
 });
 
+
+
 menuC3.addEventListener("change",()=>{
-if(modoPesquisa){
-if(menuC3.value==="")return;
-const indice=Number(menuC3.value);
-if(!Number.isInteger(indice)||indice<0||indice>=videos.length)return;
-selecionado=indice;criarPlayer();return;
-}
-limparAbaixo(3);
-aplicarFiltros();
+
+    // Mantém o funcionamento da pesquisa
+    if(modoPesquisa){
+
+        if(menuC3.value==="")return;
+
+        const indice = Number(menuC3.value);
+
+        if(
+            !Number.isInteger(indice) ||
+            indice < 0 ||
+            indice >= videos.length
+        )return;
+
+        selecionado = indice;
+        criarPlayer();
+        return;
+    }
+
+    // Atualiza os episódios conforme a classificação
+    limparAbaixo(3);
+
+    aplicarFiltros();
 });
+
+
+ 
 menuD4.addEventListener("change",aplicarFiltros);
 
 function limparPlayerPesquisa(){
@@ -1039,12 +1190,34 @@ else if(/^https?:\/\//i.test(url)){tipo="iframe";}
 return{tema,categoria,classificacao,titulo:titulo||"Vídeo "+(indice+1),id:id||null,url,tipo,handle:tipo==="youtube-channel"?extrairHandleCanal(url):null};
 }).filter(Boolean);
 if(numeroCarregamento!==carregamentoAba)return true;
+
+
 limparAbaixo(1);
+
 ativarPesquisa(false);
-preencherSelect(menuB2,todosVideos.map(video=>video.categoria));
-mostrarGrupo("B2",todosVideos.some(video=>video.categoria));
-mostrarGrupo("C3",false);mostrarGrupo("D4",false);
+
+// Preenche o menu B2 com a opção TODOS
+preencherSelectComTodos(
+    menuB2,
+    todosVideos.map(video => video.categoria)
+);
+
+// Prepara o menu C3 com a opção TODOS
+preencherSelectComTodos(
+    menuC3,
+    todosVideos.map(video => video.classificacao)
+);
+
+// Mostra os menus B2 e D4
+mostrarGrupo("B2", todosVideos.length > 0);
+mostrarGrupo("C3", false);
+mostrarGrupo("D4", todosVideos.length > 0);
+
+// Aplica os filtros iniciais
 aplicarFiltros();
+
+
+ 
 console.log("Aba carregada:",nomeAba,"| Registros:",todosVideos.length);
 status.textContent=todosVideos.length?todosVideos.length+" conteúdos carregados.":"Esta aba ainda não possui conteúdos.";
 return true;
