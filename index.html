@@ -1093,12 +1093,20 @@ playerVars: {
 
         if (geracao !== geracaoPlayer) return;
 
-        if (event.data === YT.PlayerState.PLAYING) {
+if (event.data === YT.PlayerState.PLAYING) {
 
-          status.textContent = "Reproduzindo: " + item.titulo;
+  // Tenta desligar as legendas após iniciar a reprodução
+  try {
+    event.target.unloadModule("captions");
+    event.target.unloadModule("cc");
+  } catch (erro) {
+    console.log("Não foi possível desligar as legendas:", erro);
+  }
 
-          console.log("YouTube reproduzindo:", item.id);
-        }
+  status.textContent = "Reproduzindo: " + item.titulo;
+
+  console.log("YouTube reproduzindo:", item.id);
+}
 
         if (event.data === YT.PlayerState.BUFFERING) {
           status.textContent = "Carregando transmissão...";
