@@ -858,11 +858,42 @@ const linhas=texto.replace(/^\uFEFF/,"").split(/\r?\n/).map(linha=>linha.trim())
 if(!linhas.length)throw new Error("O arquivo não contém um endereço de transmissão.");
 const linhaEndereco=linhas.find(linha=>/^https?:\/\//i.test(linha)||!/^[a-z][a-z0-9+.-]*:/i.test(linha));
 if(!linhaEndereco)throw new Error("Não foi encontrado um endereço HLS válido.");
-const enderecoHLS=new URL(linhaEndereco,urlArquivo);
-if(!["http:","https:"].includes(enderecoHLS.protocol))throw new Error("Protocolo de transmissão inválido.");
-item.urlM3uRef=urlArquivo;item.url=enderecoHLS.toString();item.tipo="hls";
-console.log("Arquivo GitHub:",urlArquivo);console.log("Endereço HLS extraído:",item.url);
+
+const enderecoHLS = new URL(linhaEndereco, urlArquivo);
+
+if (!["http:", "https:"].includes(enderecoHLS.protocol)) {
+    throw new Error("Protocolo de transmissão inválido.");
+}
+
+// Identifica se o endereço encontrado dentro do RAW é do YouTube.
+const idYouTube = extrairId(enderecoHLS.href);
+
+item.urlM3uRef = urlArquivo;
+
+if (idYouTube) {
+
+    // É um vídeo ou transmissão do YouTube.
+    item.id = idYouTube;
+    item.url = enderecoHLS.href;
+    item.tipo = "youtube";
+
+    console.log("Arquivo GitHub RAW:", urlArquivo);
+    console.log("YouTube identificado dentro do RAW:", item.url);
+    console.log("ID do YouTube:", item.id);
+
+} else {
+
+    // Continua tratando normalmente os endereços HLS.
+    item.url = enderecoHLS.href;
+    item.tipo = "hls";
+
+    console.log("Arquivo GitHub RAW:", urlArquivo);
+    console.log("Endereço HLS extraído:", item.url);
+
+}
+
 criarPlayer();
+
 }).catch(erro=>{
 if(geracao!==geracaoPlayer)return;
 console.error("Erro ao carregar arquivo M3U8:",erro);
