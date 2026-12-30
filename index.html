@@ -1044,13 +1044,16 @@ carregarYouTubeAPI().then(() => {
 
     videoId: item.id,
 
-    playerVars: {
-      autoplay: 1,
-      playsinline: 1,
-      rel: 0,
-      enablejsapi: 1,
-      origin: location.origin
-    },
+playerVars: {
+    autoplay: 1,
+    playsinline: 1,
+    rel: 0,
+    enablejsapi: 1,
+    origin: location.origin,
+
+    // Desativa as legendas (CC) do YouTube
+    cc_load_policy: 0
+},
 
     events: {
 
@@ -1082,7 +1085,8 @@ carregarYouTubeAPI().then(() => {
         status.textContent =
           "Player carregado. Iniciando " + item.titulo + "...";
 
-        event.target.playVideo();
+         event.target.setOption('captions', 'track', {});
+         event.target.playVideo();
       },
 
       onStateChange: event => {
